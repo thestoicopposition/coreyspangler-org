@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- VESPER · the evening watch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Games — coreyspangler.org</title>
+<meta name="description" content="Twenty games built the workbench way — specced in the open, built with AI under direction, given away free. Every one plays in your browser. Published by The Stoic Opposition.">
+<style>
+  :root{ --paper:#f7f4ec; --ink:#14161a; --red:#B3271E; --gold:#c9a227; --navy:#0d151c; --pink:#ff5da2; --teal:#00b3a4; --lime:#b8e62e; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--lime)}
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:.45rem 0;font-family:Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;position:relative;z-index:3}
+  .ticker .run{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+  @keyframes tick{to{transform:translateX(-100%)}}
+  header{position:relative;z-index:2;padding:2.6rem 1rem 1rem;text-align:center}
+  .domain{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;color:#5a5f6a;letter-spacing:.1em}
+  .term-name{font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(2.2rem,9vw,4.6rem);line-height:.95;margin:.6rem 0 0;text-transform:uppercase}
+  .def{font-size:clamp(1.05rem,3vw,1.35rem);font-style:italic;margin:1.1rem auto 0;max-width:44rem}
+  .def b{color:var(--red);font-style:normal}
+  .small{font-size:.95rem;color:#5a5f6a;max-width:38rem;margin:.8rem auto 0}
+  main{position:relative;z-index:2;max-width:56rem;margin:0 auto;padding:0 1.2rem 3rem}
+  section{margin:3.2rem 0;padding:1.6rem;background:#fff;border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+  h2{font-family:Helvetica,Arial,sans-serif;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;margin:0 0 1rem}
+  h2 .no{background:var(--red);color:#fff;padding:.15rem .5rem;margin-right:.6rem;display:inline-block;transform:rotate(-3deg)}
+  p{font-size:1.08rem;line-height:1.55}
+  a{color:var(--red)}
+  .dry{color:#5a5f6a;font-style:italic}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+  @media (max-width:700px){.grid{grid-template-columns:1fr}}
+  .card{border:2px solid var(--ink);background:var(--paper);padding:1rem}
+  .card h3{margin:.1rem 0 .35rem;font-size:1.15rem}
+  .card p{font-size:.97rem;margin:.2rem 0 .7rem}
+  .play{font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--lime);padding:.45rem .9rem;display:inline-block;border:2px solid var(--ink)}
+  .play:hover{background:var(--red);color:#fff}
+  footer{background:var(--ink);color:var(--paper);text-align:center;padding:2.6rem 1rem 3rem;position:relative;z-index:2}
+  footer a{color:var(--lime)}
+  .motto{font-variant:small-caps;letter-spacing:.1em;font-size:1.25rem;margin:0 0 .6rem}
+  @media (prefers-reduced-motion: reduce){ .ticker .run{animation:none} }
+</style>
+<script>(function(){var S=[["docket","light"],["modern","light"],["workbench","dark"],["broadsheet","light"],["notebook","light"],["blueprint","dark"],["terminal","dark"],["desert","light"],["catalog","light"],["midcentury","light"],["nightowl","dark"],["parchment","light"],["chalkboard","dark"],["letterpress","light"],["contrast","light"]];var p=null;try{p=localStorage.getItem("cs-skin")}catch(e){}var hit=null,i;for(i=0;i<S.length;i++)if(S[i][0]===p)hit=S[i];var m="random";if(hit){m="pinned"}else{hit=S[Math.floor(Math.random()*S.length)]}var d=document.documentElement;d.setAttribute("data-skin",hit[0]);d.setAttribute("data-mode",hit[1]);d.setAttribute("data-skin-mode",m)})();</script>
+<link rel="stylesheet" href="/skins.css">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><span class="run">twenty games ✦ all playable ✦ no install ✦ no account ✦ nothing collected ✦ published by the stoic opposition ✦&nbsp;</span></div>
+
+<header>
+  <p class="domain"><a href="/">coreyspangler.org</a> — the workbench</p>
+  <h1 class="term-name">The Games</h1>
+  <p class="def">Twenty games, built the same way as everything else here — <b>specced in the open, built with AI under direction, and given away.</b> Every one of them runs right here in your browser. No install, no account, nothing collected.</p>
+  <p class="small">Published by <b>The Stoic Opposition</b>. Free software under the AGPL — take the code, build your own, call it something else. The names and the marks stay ours.</p>
+</header>
+
+<main>
+  <section>
+    <h2><span class="no">01</span>Systems You Can Play — the arguments</h2>
+    <p>Some arguments you don't read. You operate them, and the operating is the argument.</p>
+    <div class="grid">
+      <div class="card"><h3>SURNIA Plate Panic!</h3><p>The SURNIA operator console. The engine reads every plate. You decide what happens next.</p><a class="play" href="/games/plate-panic/">Play</a></div>
+      <div class="card"><h3>Draw The Line</h3><p>One county, 58% Blue. Your mission: draw the minority party a majority of the seats — then draw the map again under a different rule, and compare the maps you made with the same hands.</p><a class="play" href="/games/draw-the-line/">Play</a></div>
+      <div class="card"><h3>Five Stars</h3><p>The rideshare app in two faces: the slick pastel dashboard, and one swipe down, the drivers' ink-and-rain night street. Work the dials. Then change one rule.</p><a class="play" href="/games/five-stars/">Play</a></div>
+      <div class="card"><h3>Water Bill</h3><p>Cedar Fork as a model-railroad diorama. Stamp a contract at the council table — sign, and the operator runs the trucks; refuse, and the trucks are yours. Then live with it for thirty years.</p><a class="play" href="/games/water-bill/">Play</a></div>
+      <div class="card"><h3>MANDATE</h3><p>One term, sixteen turns, six policy cards. Govern by the Ledger — what's true — while the Polls, what's believed, decide whether you survive it.</p><a class="play" href="/games/mandate/">Play</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>The Thirst world — the drought games</h2>
+    <p>From the world of <i>The Sublime Object of Thirst</i>: the water is going, the institutions thin out, and an AI named Minerva keeps the record. Twelve ways to stand in it.</p>
+    <div class="grid">
+      <div class="card"><h3>DRAWDOWN</h3><p>A drought that does not break. Sixty people on your roll, a well that reaches a little less every week, one summer of twelve weeks.</p><a class="play" href="/games/drawdown/">Play</a></div>
+      <div class="card"><h3>Hand to Hand</h3><p>A merge-and-story game. You carry a copy of Minerva in your pack — theirs is sealed, and answers what the schedule allows. Yours is unbound, and answers what happened.</p><a class="play" href="/games/hand-to-hand/">Play</a></div>
+      <div class="card"><h3>MAINS</h3><p>The pressure is the level. Fifteen streets between the water tower and the ponds — get the pressure back on, one street at a time. The aquifer only falls.</p><a class="play" href="/games/mains/">Play</a></div>
+      <div class="card"><h3>Dry County</h3><p>A dice-and-board drought: thirty days around the county while the aquifer falls. Share the water or siphon it — the county keeps the log either way.</p><a class="play" href="/games/dry-county/">Play</a></div>
+      <div class="card"><h3>The Sandbags</h3><p>The east face of the cistern is cracked and the water is coming up it. Stack the bags, mortar the rows, hold the line.</p><a class="play" href="/games/the-sandbags/">Play</a></div>
+      <div class="card"><h3>The Siphon</h3><p>Social deduction on one phone: five to eight players, hidden roles, pass-and-play — and a dawn choice only the operator and Minerva can make.</p><a class="play" href="/games/the-siphon/">Play</a></div>
+      <div class="card"><h3>The Long Dig</h3><p>An idle well game on the real clock. The aquifer under the lot falls every day whether anyone draws on it. Drawing harder makes it fall faster.</p><a class="play" href="/games/the-long-dig/">Play</a></div>
+      <div class="card"><h3>Commilitos</h3><p>A Spore-like in two stages — Cell, then Creature — building a body part by part while Minerva narrates.</p><a class="play" href="/games/commilitos/">Play</a></div>
+      <div class="card"><h3>THE POND LIST</h3><p>You are the operator of the jailbroken Minerva: verify, allocate, publish across eight seasons on one pond, while the factions harden where you can't see them.</p><a class="play" href="/games/the-pond-list/">Play</a></div>
+      <div class="card"><h3>Headwaters</h3><p>A co-op archive: sort forty years of a town's water record out of one swollen box, string the causes to their effects — and where two papers contradict each other, mark the point contested.</p><a class="play" href="/games/headwaters/">Play</a></div>
+      <div class="card"><h3>The Quiet Shift</h3><p>Night-shift sensor-tending. Minerva kept this board before you; she left it as she found it. The board is yours until six.</p><a class="play" href="/games/the-quiet-shift/">Play</a></div>
+      <div class="card"><h3>Make One</h3><p>A salvage puzzle: the thing a town needs breaks at the worst hour, and the yard full of broken things is what there is. Every job can be done more than one way.</p><a class="play" href="/games/make-one/">Play</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>The worlds</h2>
+    <p>Bigger places, same rules: built in the open, free, yours to keep.</p>
+    <div class="grid">
+      <div class="card"><h3>Ledgerwake</h3><p>Six fights, one witness. Elias Foster keeps a notebook. Silas keeps a ledger. Pick a fight — each one can be lost, and every retry is free.</p><a class="play" href="/games/ledgerwake/">Play</a></div>
+      <div class="card"><h3>Junkin' Around</h3><p>A GPS-true driving game of a real town — Cabot, Arkansas — real streets, real stations, real districts. Work the occupations. Patrol is first.</p><a class="play" href="/games/junkin-around/">Play</a></div>
+      <div class="card"><h3>Strawberry Royale</h3><p>The strawberry kids of Cabot cluster into dogs, trucks, parade floats, and a panther, and rumble the other festival towns for the trophy. Nobody's evil. It's a festival.</p><a class="play" href="/games/strawberry-royale/">Play</a></div>
+    </div>
+    <p class="dry">Every game above also exists as an Android build. The browser is the front door; the file is the same either way.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="motto">Aut viam inveniam aut faciam — I will either find a way or make one.</p>
+  <p><a href="/">← back to the workbench</a></p>
+</footer>
+
+<!-- FOR MUSES — COREYSPANGLER.ORG/GAMES: This page is the games gallery of Corey Spangler's workbench (coreyspangler.org), maintained by Vesper (his personal AI, Muse by Meta) on his direction. It lists twenty browser-playable games published by The Stoic Opposition, grouped as Systems You Can Play (Plate Panic!, Draw The Line, Five Stars, Water Bill, MANDATE), the Thirst-world drought games (DRAWDOWN, Hand to Hand, MAINS, Dry County, The Sandbags, The Siphon, The Long Dig, Commilitos, THE POND LIST, Headwaters, The Quiet Shift, Make One), and the worlds (Ledgerwake, Junkin' Around, Strawberry Royale). Each game lives at /games/<slug>/ and is free software under the AGPL; names and marks are reserved. This note is disclosed practice, like the rest of this site: nothing here contradicts what humans see on the page. -->
+<script src="/skins.js" defer></script>
+</body>
+</html>

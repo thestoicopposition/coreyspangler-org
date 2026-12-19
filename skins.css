@@ -1,0 +1,299 @@
+/* VESPER · the evening watch — rotating skins for coreyspangler.org.
+   Fifteen skins, one site: content, structure and copy never change;
+   only the visual treatment rolls, per page load, unless a visitor
+   pins a skin with the footer picker (localStorage "cs-skin").
+   The roll itself is the inline snippet in each page's <head>; it
+   sets data-skin + data-mode on <html> before first paint.
+   Skins 1-3 are the settled civic-suite set (Municipal Docket,
+   Civic Modern, Workbench); 4-15 are the design-battery expansion.
+   System fonts only. Every skin holds WCAG AA for body text. */
+
+/* ---------- per-skin tokens ---------- */
+html[data-skin="docket"]{
+  --paper:#f2eee3; --ink:#1c1a17; --red:#b8321c; --gold:#6e1d10; --navy:#1c1a17; --lime:#8fbc9c; --teal:#4b7556; --pink:#b8321c;
+  --sk-panel:#fbf9f2; --sk-muted:#4a463e; --sk-line:#1c1a17; --sk-deep:#1c1a17; --sk-raised:#1c1a17; --sk-text:#1c1a17; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#fbf9f2; --sk-owl-line:#1c1a17; --sk-owl-text:#1c1a17;
+  --sk-chip-bg:#1c1a17; --sk-chip-text:#f2eee3;
+
+  --sk-inv-bg:#1c1a17; --sk-inv-text:#f2eee3; --sk-inv-muted:#b9b2a4; --sk-inv-link:#e8a08a;
+}
+html[data-skin="modern"]{
+  --paper:#faf9f6; --ink:#1a1a18; --red:#c7431f; --gold:#c7431f; --navy:#1a1a18; --lime:#f0b7a6; --teal:#a83617; --pink:#c7431f;
+  --sk-panel:#ffffff; --sk-muted:#55534c; --sk-line:#e3e0d8; --sk-deep:#1a1a18; --sk-raised:#1a1a18; --sk-text:#1a1a18; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#ffffff; --sk-owl-line:#1a1a18; --sk-owl-text:#1a1a18;
+  --sk-chip-bg:#1a1a18; --sk-chip-text:#ffffff;
+
+  --sk-inv-bg:#1a1a18; --sk-inv-text:#faf9f6; --sk-inv-muted:#bdbab2; --sk-inv-link:#f0b7a6;
+}
+html[data-skin="workbench"]{
+  --paper:#1c1a18; --ink:#e8e2d6; --red:#ffde00; --gold:#ffde00; --navy:#262422; --lime:#ffde00; --teal:#55504a; --pink:#ffde00;
+  --sk-panel:#262422; --sk-muted:#a8a094; --sk-line:#55504a; --sk-deep:#000000; --sk-raised:#33302c; --sk-text:#e8e2d6; --sk-on-accent:#141310;
+  --sk-owl-bg:#262422; --sk-owl-line:#ffde00; --sk-owl-text:#ffde00;
+  --sk-chip-bg:#33302c; --sk-chip-text:#e8e2d6;
+
+  --sk-inv-bg:#33302c; --sk-inv-text:#e8e2d6; --sk-inv-muted:#a8a094; --sk-inv-link:#ffde00;
+}
+html[data-skin="broadsheet"]{
+  --paper:#f4f1ea; --ink:#141414; --red:#8c1d18; --gold:#141414; --navy:#141414; --lime:#d8c26a; --teal:#8c1d18; --pink:#8c1d18;
+  --sk-panel:#fbfaf6; --sk-muted:#4d4d48; --sk-line:#141414; --sk-deep:#141414; --sk-raised:#141414; --sk-text:#141414; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#fbfaf6; --sk-owl-line:#141414; --sk-owl-text:#141414;
+  --sk-chip-bg:#141414; --sk-chip-text:#f4f1ea;
+
+  --sk-inv-bg:#141414; --sk-inv-text:#f4f1ea; --sk-inv-muted:#bcbab2; --sk-inv-link:#e8a08a;
+}
+html[data-skin="notebook"]{
+  --paper:#f6f1de; --ink:#2c2a26; --red:#a34d1f; --gold:#a34d1f; --navy:#2c2a26; --lime:#cfe08a; --teal:#5d7a4a; --pink:#a34d1f;
+  --sk-panel:#fffdf4; --sk-muted:#5d564a; --sk-line:#2c2a26; --sk-deep:#2c2a26; --sk-raised:#2c2a26; --sk-text:#2c2a26; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#fffdf4; --sk-owl-line:#2c2a26; --sk-owl-text:#2c2a26;
+  --sk-chip-bg:#2c2a26; --sk-chip-text:#f6f1de;
+
+  --sk-inv-bg:#2c2a26; --sk-inv-text:#f6f1de; --sk-inv-muted:#c4bda9; --sk-inv-link:#e8a05a;
+}
+html[data-skin="blueprint"]{
+  --paper:#0f4c81; --ink:#eaf4ff; --red:#7fd4ff; --gold:#ffd75e; --navy:#0a3a63; --lime:#ffe27a; --teal:#7fd4ff; --pink:#7fd4ff;
+  --sk-panel:#164e7e; --sk-muted:#b9d6f2; --sk-line:#5b8ab5; --sk-deep:#0a3a63; --sk-raised:#1d5c94; --sk-text:#eaf4ff; --sk-on-accent:#06283d;
+  --sk-owl-bg:#0f4c81; --sk-owl-line:#eaf4ff; --sk-owl-text:#eaf4ff;
+  --sk-chip-bg:#0a3a63; --sk-chip-text:#eaf4ff;
+
+  --sk-inv-bg:#0a3a63; --sk-inv-text:#eaf4ff; --sk-inv-muted:#b9d6f2; --sk-inv-link:#7fd4ff;
+}
+html[data-skin="terminal"]{
+  --paper:#070a07; --ink:#b7f0b7; --red:#4ade80; --gold:#4ade80; --navy:#0d130d; --lime:#4ade80; --teal:#2e4a2e; --pink:#4ade80;
+  --sk-panel:#0d130d; --sk-muted:#7fa87f; --sk-line:#2e4a2e; --sk-deep:#000000; --sk-raised:#142014; --sk-text:#b7f0b7; --sk-on-accent:#06130a;
+  --sk-owl-bg:#000000; --sk-owl-line:#4ade80; --sk-owl-text:#4ade80;
+  --sk-chip-bg:#142014; --sk-chip-text:#b7f0b7;
+
+  --sk-inv-bg:#142014; --sk-inv-text:#b7f0b7; --sk-inv-muted:#7fa87f; --sk-inv-link:#4ade80;
+}
+html[data-skin="desert"]{
+  --paper:#ece1cc; --ink:#3a3128; --red:#9a4713; --gold:#ce9524; --navy:#3a3128; --lime:#e8c85a; --teal:#2a7f76; --pink:#b4551f;
+  --sk-panel:#f7efdd; --sk-muted:#6f6152; --sk-line:#3a3128; --sk-deep:#3a3128; --sk-raised:#3a3128; --sk-text:#3a3128; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#3a3128; --sk-owl-line:#c98f1f; --sk-owl-text:#ecd28a;
+  --sk-chip-bg:#3a3128; --sk-chip-text:#f7efdd;
+
+  --sk-inv-bg:#3a3128; --sk-inv-text:#ece1cc; --sk-inv-muted:#d3c3a5; --sk-inv-link:#e8c85a;
+}
+html[data-skin="catalog"]{
+  --paper:#efe6cf; --ink:#2e2a24; --red:#8c3b21; --gold:#2d4a7a; --navy:#2e2a24; --lime:#b5d99a; --teal:#2d4a7a; --pink:#8c3b21;
+  --sk-panel:#fbf5e3; --sk-muted:#6a5f4c; --sk-line:#2e2a24; --sk-deep:#2e2a24; --sk-raised:#2e2a24; --sk-text:#2e2a24; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#fbf5e3; --sk-owl-line:#2e2a24; --sk-owl-text:#2e2a24;
+  --sk-chip-bg:#2e2a24; --sk-chip-text:#efe6cf;
+
+  --sk-inv-bg:#2e2a24; --sk-inv-text:#efe6cf; --sk-inv-muted:#c6bba6; --sk-inv-link:#e8a08a;
+}
+html[data-skin="midcentury"]{
+  --paper:#f0e6d2; --ink:#232323; --red:#a34e18; --gold:#d9a441; --navy:#1f4e4a; --lime:#e8c85a; --teal:#1f7a72; --pink:#d96f32;
+  --sk-panel:#faf3e3; --sk-muted:#5c5546; --sk-line:#232323; --sk-deep:#232323; --sk-raised:#232323; --sk-text:#232323; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#1f4e4a; --sk-owl-line:#d9a441; --sk-owl-text:#e8c85a;
+  --sk-chip-bg:#1f4e4a; --sk-chip-text:#faf3e3;
+
+  --sk-inv-bg:#232323; --sk-inv-text:#f0e6d2; --sk-inv-muted:#cdc4ae; --sk-inv-link:#e8c85a;
+}
+html[data-skin="nightowl"]{
+  --paper:#0d151c; --ink:#e8e2d4; --red:#c9a227; --gold:#c9a227; --navy:#0d151c; --lime:#e8c85a; --teal:#2c4a63; --pink:#c9a227;
+  --sk-panel:#13202b; --sk-muted:#9fb0c3; --sk-line:#2e4a63; --sk-deep:#080d11; --sk-raised:#1a2c3c; --sk-text:#e8e2d4; --sk-on-accent:#14161a;
+  --sk-owl-bg:#0d151c; --sk-owl-line:#c9a227; --sk-owl-text:#c9a227;
+  --sk-chip-bg:#1a2c3c; --sk-chip-text:#e8e2d4;
+
+  --sk-inv-bg:#1a2c3c; --sk-inv-text:#e8e2d4; --sk-inv-muted:#9fb0c3; --sk-inv-link:#c9a227;
+}
+html[data-skin="parchment"]{
+  --paper:#eadfc0; --ink:#2f2417; --red:#7c2d12; --gold:#b3891f; --navy:#2f2417; --lime:#d9b45a; --teal:#5d6e46; --pink:#7c2d12;
+  --sk-panel:#f7efdb; --sk-muted:#6d5b3e; --sk-line:#2f2417; --sk-deep:#2f2417; --sk-raised:#2f2417; --sk-text:#2f2417; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#2f2417; --sk-owl-line:#a67c1a; --sk-owl-text:#e8c85a;
+  --sk-chip-bg:#2f2417; --sk-chip-text:#f7efdb;
+
+  --sk-inv-bg:#2f2417; --sk-inv-text:#eadfc0; --sk-inv-muted:#d0bf9c; --sk-inv-link:#e8c85a;
+}
+html[data-skin="chalkboard"]{
+  --paper:#2b3330; --ink:#eef2ea; --red:#ffd94d; --gold:#f2a7bb; --navy:#232a27; --lime:#ffd94d; --teal:#5a665e; --pink:#f2a7bb;
+  --sk-panel:#323b37; --sk-muted:#b9c4ba; --sk-line:#5a665e; --sk-deep:#232a27; --sk-raised:#3d4741; --sk-text:#eef2ea; --sk-on-accent:#2b3330;
+  --sk-owl-bg:#323b37; --sk-owl-line:#eef2ea; --sk-owl-text:#eef2ea;
+  --sk-chip-bg:#232a27; --sk-chip-text:#eef2ea;
+
+  --sk-inv-bg:#3d4741; --sk-inv-text:#eef2ea; --sk-inv-muted:#b9c4ba; --sk-inv-link:#ffd94d;
+}
+html[data-skin="letterpress"]{
+  --paper:#f3ecdd; --ink:#26221c; --red:#9c3626; --gold:#7a5c14; --navy:#26221c; --lime:#d8b45a; --teal:#9c3626; --pink:#9c3626;
+  --sk-panel:#faf5ea; --sk-muted:#655c4c; --sk-line:#26221c; --sk-deep:#26221c; --sk-raised:#26221c; --sk-text:#26221c; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#26221c; --sk-owl-line:#7a5c14; --sk-owl-text:#d8b45a;
+  --sk-chip-bg:#26221c; --sk-chip-text:#faf5ea;
+
+  --sk-inv-bg:#26221c; --sk-inv-text:#f3ecdd; --sk-inv-muted:#c9bfa9; --sk-inv-link:#e8a08a;
+}
+html[data-skin="contrast"]{
+  --paper:#ffffff; --ink:#000000; --red:#0000cc; --gold:#000000; --navy:#000000; --lime:#ffff00; --teal:#000000; --pink:#000000;
+  --sk-panel:#ffffff; --sk-muted:#333333; --sk-line:#000000; --sk-deep:#000000; --sk-raised:#000000; --sk-text:#000000; --sk-on-accent:#ffffff;
+  --sk-owl-bg:#ffffff; --sk-owl-line:#000000; --sk-owl-text:#000000;
+  --sk-chip-bg:#000000; --sk-chip-text:#ffffff;
+
+  --sk-inv-bg:#000000; --sk-inv-text:#ffffff; --sk-inv-muted:#d9d9d9; --sk-inv-link:#ffff00;
+}
+
+/* ---------- shared: the owl + chips follow the skin ---------- */
+html[data-skin] .owl-ring{background:var(--sk-owl-bg);border-color:var(--sk-owl-line);box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--sk-owl-line)}
+html[data-skin] .owl-text{color:var(--sk-owl-text)}
+html[data-skin] .addr, html[data-skin] .mirror{background:var(--sk-chip-bg);color:var(--sk-chip-text)}
+html[data-skin] .addr a{color:inherit}
+html[data-skin] section{background:var(--sk-panel)}
+
+/* terminal prompt: a legible tint of each skin's accent on the dark terminal */
+html[data-skin="docket"] .term .ps{color:#e8a08a}
+html[data-skin="modern"] .term .ps{color:#f0b7a6}
+html[data-skin="workbench"] .term .ps{color:#ffde00}
+html[data-skin="broadsheet"] .term .ps{color:#e8a08a}
+html[data-skin="notebook"] .term .ps{color:#e8a05a}
+html[data-skin="blueprint"] .term .ps{color:#ffd75e}
+html[data-skin="terminal"] .term .ps{color:#4ade80}
+html[data-skin="desert"] .term .ps{color:#e8a05a}
+html[data-skin="catalog"] .term .ps{color:#e8a08a}
+html[data-skin="midcentury"] .term .ps{color:#e8c85a}
+html[data-skin="nightowl"] .term .ps{color:#c9a227}
+html[data-skin="parchment"] .term .ps{color:#e8c85a}
+html[data-skin="chalkboard"] .term .ps{color:#ffd94d}
+html[data-skin="letterpress"] .term .ps{color:#e8a08a}
+html[data-skin="contrast"] .term .ps{color:#ffff00}
+
+/* calm button hover: light text where the skin's gold runs dark */
+html[data-skin="docket"] .calm:hover, html[data-skin="broadsheet"] .calm:hover,
+html[data-skin="modern"] .calm:hover, html[data-skin="notebook"] .calm:hover,
+html[data-skin="catalog"] .calm:hover, html[data-skin="letterpress"] .calm:hover{color:var(--paper)}
+html[data-skin="contrast"] .calm:hover{color:#ffff00}
+
+/* ---------- light skins: flavor ---------- */
+/* 1 Municipal Docket — ledger paper, margin rule, stamps */
+html[data-skin="docket"] body{background-image:linear-gradient(to right, transparent 0, transparent 26px, rgba(184,50,28,.35) 26px, rgba(184,50,28,.35) 27px, transparent 27px)}
+html[data-skin="docket"] section{border:1px solid var(--ink);box-shadow:3px 3px 0 rgba(28,26,23,.85)}
+html[data-skin="docket"] h2{font-family:"Courier New",Courier,monospace}
+html[data-skin="docket"] h2 .no{background:var(--ink);color:var(--paper)}
+html[data-skin="docket"] .term-name{font-family:Georgia,"Times New Roman",serif}
+html[data-skin="docket"] a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+html[data-skin="docket"] footer{background:var(--paper);color:var(--ink);border-top:3px double var(--ink);transform:none}
+html[data-skin="docket"] footer p{color:#4a463e !important}
+/* 2 Civic Modern — strict grid, hairlines, one signal color */
+html[data-skin="modern"] body{font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif}
+html[data-skin="modern"] a{color:#a83617}
+html[data-skin="modern"] section{border:1px solid var(--sk-line);box-shadow:none;transform:none !important}
+html[data-skin="modern"] footer{transform:none !important}
+html[data-skin="modern"] .ticker.red{transform:none;background:var(--ink)}
+html[data-skin="modern"] h2 .no{background:transparent;color:#a83617;transform:none}
+html[data-skin="modern"] .do-not{border-width:2px;box-shadow:4px 4px 0 var(--ink)}
+html[data-skin="modern"] footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--ink)}
+html[data-skin="modern"] footer p{color:#55534c !important}
+html[data-skin="modern"] footer a{color:#a83617}
+/* 4 Broadsheet — masthead serif, double rules, no tilt, no shadow */
+html[data-skin="broadsheet"] section{border:1px solid var(--ink);border-top:5px double var(--ink);box-shadow:none}
+html[data-skin="broadsheet"] .term-name{font-family:Georgia,"Times New Roman",serif}
+html[data-skin="broadsheet"] h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.12em}
+html[data-skin="broadsheet"] .ticker.red{transform:none}
+html[data-skin="broadsheet"] footer{transform:none}
+/* 5 Field Notebook — graph grid ground */
+html[data-skin="notebook"] body{background-image:linear-gradient(rgba(90,110,130,.13) 1px, transparent 1px),linear-gradient(90deg, rgba(90,110,130,.13) 1px, transparent 1px);background-size:26px 26px}
+html[data-skin="notebook"] h2{font-family:"Courier New",Courier,monospace}
+/* 8 Desert Stone — warm adobe, turquoise in the terminal seam only */
+html[data-skin="desert"] .term-name{font-family:Helvetica,Arial,sans-serif}
+/* 9 Card Catalog — typewriter labels, ruled cards */
+html[data-skin="catalog"] h2{font-family:"Courier New",Courier,monospace}
+html[data-skin="catalog"] .term-name{font-family:"Courier New",Courier,monospace;font-weight:700}
+html[data-skin="catalog"] section{background-image:repeating-linear-gradient(transparent 0, transparent 27px, rgba(46,42,36,.07) 27px, rgba(46,42,36,.07) 28px)}
+/* 10 Mid-Century Poster — grotesque type, mustard offset shadow */
+html[data-skin="midcentury"] body{font-family:Helvetica,Arial,sans-serif}
+html[data-skin="midcentury"] section{box-shadow:8px 8px 0 var(--gold)}
+/* 12 Parchment — manuscript brown, double-ruled sections, small caps */
+html[data-skin="parchment"] section{border:3px double var(--ink);box-shadow:6px 6px 0 rgba(47,36,23,.35)}
+html[data-skin="parchment"] h2{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.18em}
+/* 14 Letterpress — soft impression shadow, small-cap headings */
+html[data-skin="letterpress"] section{border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(38,34,28,.28)}
+html[data-skin="letterpress"] h2{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.14em}
+html[data-skin="letterpress"] .term-name{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+/* 15 High Contrast — maximum legibility, nothing decorative survives */
+html[data-skin="contrast"] body{font-family:Arial,Helvetica,sans-serif}
+html[data-skin="contrast"] section{border:3px solid #000;box-shadow:none;transform:none !important}
+html[data-skin="contrast"] footer{transform:none !important}
+html[data-skin="contrast"] .ticker.red{transform:none}
+html[data-skin="contrast"] a{text-decoration:underline}
+html[data-skin="contrast"] .ghost{display:none}
+html[data-skin="contrast"] .dry, html[data-skin="contrast"] .small{color:#333333}
+
+/* ---------- dark skins: structure (Workbench, Blueprint, Terminal, Night Owl, Chalkboard) ---------- */
+html[data-mode="dark"] .dry, html[data-mode="dark"] .small, html[data-mode="dark"] .domain,
+html[data-mode="dark"] .pet-count, html[data-mode="dark"] .button-msg, html[data-mode="dark"] .sideways{color:var(--sk-muted)}
+html[data-mode="dark"] .operator{color:var(--sk-text)}
+html[data-mode="dark"] section{border-color:var(--sk-line);box-shadow:6px 6px 0 rgba(0,0,0,.45);color:var(--sk-text)}
+html[data-mode="dark"] .strip .card, html[data-mode="dark"] .org-grid .lane, html[data-mode="dark"] .card{background:var(--sk-panel);border-color:var(--sk-line);color:var(--sk-text)}
+html[data-mode="dark"] .ticker{background:var(--sk-deep);color:var(--sk-text)}
+html[data-mode="dark"] .ticker.red{background:var(--red);color:var(--sk-on-accent)}
+html[data-mode="dark"] footer{background:var(--sk-deep);color:var(--sk-text)}
+html[data-mode="dark"] footer p{color:var(--sk-muted) !important}
+html[data-mode="dark"] footer .motto{color:var(--sk-text)}
+html[data-mode="dark"] h2 .no{color:var(--sk-on-accent)}
+html[data-mode="dark"] .invert{box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+html[data-mode="dark"] .calm{background:var(--sk-panel);color:var(--sk-text);border-color:var(--sk-line)}
+html[data-mode="dark"] .calm:hover{background:var(--red);color:var(--sk-on-accent)}
+html[data-mode="dark"] .do-not{border-color:var(--sk-deep);box-shadow:5px 5px 0 rgba(0,0,0,.5);color:var(--sk-on-accent)}
+html[data-mode="dark"] .break-it{background:var(--sk-raised);color:var(--sk-text)}
+html[data-mode="dark"] .term{border-color:var(--sk-line);box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+html[data-mode="dark"] .ghost{-webkit-text-stroke-color:rgba(255,255,255,.06)}
+html[data-mode="dark"] ::selection{background:var(--red);color:var(--sk-on-accent)}
+html[data-mode="dark"] .note{background:var(--sk-panel);border-color:var(--sk-line);color:var(--sk-text)}
+html[data-mode="dark"] .play{background:var(--red);color:var(--sk-on-accent);border-color:var(--sk-deep)}
+html[data-mode="dark"] .play:hover{background:var(--sk-raised);color:var(--sk-text)}
+
+/* dark skins: flavor */
+/* 3 Workbench — stencil-yellow headings */
+html[data-skin="workbench"] body{font-family:Verdana,Geneva,"DejaVu Sans",sans-serif}
+html[data-skin="workbench"] h2{font-family:"Courier New",Courier,monospace;color:var(--red)}
+html[data-skin="workbench"] h2 .no{background:var(--red);color:var(--sk-on-accent)}
+/* 6 Blueprint — drafting grid, technical sans */
+html[data-skin="blueprint"] body{font-family:Helvetica,Arial,sans-serif;background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);background-size:28px 28px}
+html[data-skin="blueprint"] h2{font-family:"Courier New",Courier,monospace}
+html[data-skin="blueprint"] section{box-shadow:none;border-width:1.5px}
+/* 7 Terminal — everything monospace, faint scanlines */
+html[data-skin="terminal"] body{font-family:ui-monospace,Menlo,Consolas,monospace;background-image:repeating-linear-gradient(rgba(255,255,255,.015) 0, rgba(255,255,255,.015) 2px, transparent 2px, transparent 4px)}
+html[data-skin="terminal"] .term-name, html[data-skin="terminal"] h2, html[data-skin="terminal"] .ticker{font-family:ui-monospace,Menlo,Consolas,monospace}
+html[data-skin="terminal"] h2{color:var(--red)}
+html[data-skin="terminal"] h2 .no{background:var(--red);color:var(--sk-on-accent)}
+html[data-skin="terminal"] .ticker{background:#000;color:var(--red)}
+/* 11 Night Owl — the evening watch: navy ground, gold light (the one blue-and-gold) */
+/* 13 Chalkboard — dashed chalk rules, no shadows */
+html[data-skin="chalkboard"] section{border:2px dashed rgba(238,242,234,.5);box-shadow:none}
+html[data-skin="chalkboard"] .invert{border:2px dashed rgba(238,242,234,.5);box-shadow:none}
+html[data-skin="chalkboard"] h2{font-family:"Courier New",Courier,monospace}
+
+/* ---------- Dec 3 fix pass: color-scheme, the inverted section, touch ---------- */
+/* Each skin declares its own color scheme, so a browser or in-app
+   WebView in dark mode never force-darkens (or double-transforms) a
+   skin into an untested palette — the Dec 3 phone recording showed a
+   light skin mangled into dark-on-dark by exactly that transform. */
+html[data-mode="light"]{color-scheme:only light}
+html[data-mode="dark"]{color-scheme:dark}
+/* The inverted section (03 on the homepage, 04 on /familiar/) gets
+   explicit per-skin pairs in BOTH modes. Before this, its background
+   came from the generic section rule while its text color still came
+   from the base .invert rule (var(--paper)) — in light skins that is
+   paper-colored text on the light panel, ~1.1:1, invisible. The first
+   contrast audit never paired these tokens, so it never saw it. */
+html[data-skin] .invert{background:var(--sk-inv-bg);color:var(--sk-inv-text);border-color:var(--sk-inv-text)}
+html[data-skin] .invert .dry{color:var(--sk-inv-muted)}
+html[data-skin] .invert a{color:var(--sk-inv-link)}
+html[data-skin] .invert h2 .no{background:var(--sk-inv-link);color:var(--sk-inv-bg)}
+/* Footer sideways label: docket/modern footers are light (the base
+   #8b93a5 fails on them); desert's dark ink is too light for it. */
+html[data-skin="docket"] footer .sideways, html[data-skin="modern"] footer .sideways{color:var(--sk-muted)}
+html[data-skin="desert"] footer .sideways{color:#c9bda6}
+/* Touch devices: section tilts stay, but the transform TRANSITION is
+   off — on a phone, a scroll gesture can trigger the hover un-tilt
+   mid-scroll and the .3s animation smears text into a doubled,
+   misregistered copy while the sideways card row moves. */
+@media (hover:none) and (pointer:coarse){
+  section{transition:none}
+  .term-name span{transition:none}
+}
+
+/* ---------- the footer skin picker ---------- */
+.skin-switch{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid currentColor;font-size:.88rem;display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.skin-switch label{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+.skin-switch select{font:inherit;font-size:.88rem;padding:.32rem .5rem;background:transparent;color:inherit;border:1.5px solid currentColor;max-width:17rem;cursor:pointer}
+.skin-switch select option{color:#14161a;background:#f7f4ec}
+.skin-switch button{font:inherit;font-size:.82rem;padding:.32rem .7rem;background:transparent;color:inherit;border:1.5px solid currentColor;cursor:pointer;letter-spacing:.06em}
+.skin-switch .skin-note{font-style:italic;opacity:.8}

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coreyspangler.org — contradiction arbitrage</title>
+<meta name="description" content="Corey Spangler — just some guy. Not a personal brand. A workbench. The projects, the method, and the term for weaponizing capitalism's contradictions against it: contradiction arbitrage.">
+<style>
+  :root{ --paper:#f7f4ec; --ink:#14161a; --red:#B3271E; --gold:#c9a227; --navy:#0d151c; --pink:#ff5da2; --teal:#00b3a4; --lime:#b8e62e; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--lime)}
+  .ghost{position:fixed;top:16vh;left:-4vw;font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:24vw;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(20,22,26,.09);pointer-events:none;z-index:0;white-space:nowrap;transform:rotate(-90deg);transform-origin:left top}
+  @media (max-width:700px){.ghost{display:none}}
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:.45rem 0;font-family:Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;position:relative;z-index:3}
+  .ticker .run{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+  @keyframes tick{to{transform:translateX(-100%)}}
+  .ticker.red{background:var(--red);transform:rotate(-1.2deg) scale(1.02);margin-top:-.2rem}
+  .ticker.red .run{animation-duration:38s;animation-direction:reverse}
+  header{position:relative;z-index:2;padding:2.6rem 1rem 1rem;text-align:center}
+  .domain{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;color:#5a5f6a;letter-spacing:.1em}
+  .term-name{font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(2.2rem,9vw,5.4rem);line-height:.95;margin:.6rem 0 0;text-transform:uppercase}
+  .term-name span{display:inline-block;transition:transform .16s ease}
+  .term-name span:hover{transform:translateY(-.2em) rotate(-7deg) scale(1.15);color:var(--red)}
+  .term-name .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .def{font-size:clamp(1.1rem,3.2vw,1.45rem);font-style:italic;margin:1.1rem auto 0;max-width:42rem}
+  .def b{color:var(--red);font-style:normal}
+  .small{font-size:.95rem;color:#5a5f6a;max-width:36rem;margin:.8rem auto 0}
+  .calm{position:absolute;top:.6rem;right:1rem;font-family:Helvetica,Arial,sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:#fff;border:2px solid var(--ink);padding:.45rem .8rem;cursor:pointer;transform:rotate(2deg);z-index:5}
+  .calm:hover{background:var(--gold)}
+  .owl-stage{perspective:700px;margin:1.8rem auto .2rem;width:9.5rem;height:9.5rem;position:relative;z-index:2}
+  .owl-ring{width:9.5rem;height:9.5rem;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:var(--navy);box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--gold);transition:transform .25s ease;cursor:pointer}
+  .owl-text{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--gold);font-size:1.3rem;line-height:1.2;text-align:center;margin:0}
+  .owl-text>span{display:block;text-align:center}
+  .owl-ring.dance{animation:dance .5s ease-in-out 6}
+  @keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-6px)}75%{transform:rotate(7deg) translateY(-6px)}}
+  .pet-count{font-family:Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#5a5f6a;text-align:center;min-height:1.2em;position:relative;z-index:2}
+  .trail-bit{position:fixed;pointer-events:none;font-family:ui-monospace,monospace;font-weight:700;color:var(--red);z-index:9;animation:trailfade .9s ease-out forwards}
+  @keyframes trailfade{to{transform:translateY(-26px) rotate(40deg);opacity:0}}
+  main{position:relative;z-index:2;max-width:56rem;margin:0 auto;padding:0 1.2rem 3rem}
+  section{margin:3.2rem 0;padding:1.6rem;background:#fff;border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .3s ease;position:relative}
+  section:hover{transform:rotate(0)!important;z-index:4}
+  h2{font-family:Helvetica,Arial,sans-serif;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;margin:0 0 1rem}
+  h2 .no{background:var(--red);color:#fff;padding:.15rem .5rem;margin-right:.6rem;display:inline-block;transform:rotate(-3deg)}
+  p{font-size:1.08rem;line-height:1.55}
+  a{color:var(--red)}
+  .dry{color:#5a5f6a;font-style:italic}
+  .invert{background:var(--ink);color:var(--paper);border-color:var(--paper);box-shadow:8px 8px 0 var(--red)}
+  .invert a{color:var(--lime)} .invert .dry{color:#b9c2d4} .invert h2 .no{background:var(--lime);color:var(--ink)}
+  .mirror{display:inline-block;transform:scaleX(-1);background:var(--navy);color:var(--gold);padding:.1rem .6rem;font-family:ui-monospace,monospace;transition:transform .4s ease;cursor:help}
+  .mirror:hover{transform:scaleX(1)}
+  .strip{display:flex;gap:1rem;overflow-x:auto;padding:1rem .2rem 1.4rem;scroll-snap-type:x mandatory}
+  .strip .card{min-width:15.5rem;scroll-snap-align:start;border:2px solid var(--ink);background:var(--paper);padding:1rem}
+  .strip .card h3{margin:.1rem 0 .35rem;font-size:1.12rem}
+  .strip .card p{font-size:.95rem;margin:.2rem 0}
+  .org-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+  .org-grid .lane{border:2px solid var(--ink);background:var(--paper);padding:1rem}
+  .org-grid .lane h3{font-family:Helvetica,Arial,sans-serif;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin:.1rem 0 .6rem}
+  .org-grid .lane p{font-size:1.08rem}
+  @media (max-width:700px){.org-grid{grid-template-columns:1fr}}
+  .proj-group{font-family:Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin:1.8rem 0 .4rem;color:var(--red)}
+  .proj-group:first-of-type{margin-top:.6rem}
+  .proj{border-top:2px solid var(--ink);padding:.85rem 0 .7rem}
+  .proj:last-child{border-bottom:2px solid var(--ink)}
+  .proj h3{margin:0 0 .2rem;font-size:1.18rem}
+  .proj p{margin:.15rem 0;font-size:1rem}
+  .proj .state{font-size:.92rem;color:#3c414c}
+  .proj .state b{font-family:Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700}
+  .proj-updated{font-size:.9rem;color:#5a5f6a;font-style:italic;margin-top:1.4rem}
+  .term{background:#0a0f14;color:#9fe870;font-family:ui-monospace,Menlo,Consolas,monospace;padding:1.2rem 1.3rem;border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--teal);font-size:.95rem;line-height:1.5}
+  .term .out{white-space:pre-wrap;min-height:5.5em}
+  .term .row{display:flex;gap:.6rem;align-items:center}
+  .term input{flex:1;background:transparent;border:none;outline:none;color:#e8e2d4;font:inherit}
+  .term .ps{color:var(--gold)}
+  .button-zone{text-align:center;margin:3.4rem 0;position:relative;z-index:2}
+  .do-not{background:var(--red);color:#fff;font-family:Helvetica,Arial,sans-serif;font-weight:900;letter-spacing:.15em;font-size:1.05rem;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1rem 2.2rem;cursor:pointer;text-transform:uppercase;margin:.3rem}
+  .do-not:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+  .break-it{background:var(--ink);color:var(--lime)}
+  .button-msg{font-style:italic;color:#5a5f6a;min-height:1.5em;margin-top:1rem}
+  body.broken main section, body.broken .strip .card{transition:transform 1.1s cubic-bezier(.2,1.6,.4,1)}
+  .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.98rem;background:var(--navy);color:#e8e2d4;padding:.15rem .5rem;display:inline-block}
+  li{margin:.55rem 0;line-height:1.5}
+  .operator{font-size:.98rem;color:#3c414c}
+  footer{background:var(--ink);color:var(--paper);text-align:center;padding:2.6rem 1rem 3rem;position:relative;z-index:2;transform:rotate(-.6deg) scale(1.01)}
+  .motto{font-variant:small-caps;letter-spacing:.1em;font-size:1.25rem;margin:0 0 .6rem}
+  .cursor{display:inline-block;width:.6em;background:var(--gold);color:transparent;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sideways{writing-mode:vertical-rl;font-family:Helvetica,Arial,sans-serif;letter-spacing:.4em;font-size:.75rem;text-transform:uppercase;color:#8b93a5}
+  .calm-on .ticker .run{animation:none}
+  .calm-on section,.calm-on .strip .card,.calm-on footer{transform:none!important}
+  .calm-on .cursor{animation:none}
+  @media (prefers-reduced-motion: reduce){
+    .ticker .run{animation:none} .cursor{animation:none}
+    section,.strip .card,.term-name span{transition:none}
+  }
+</style>
+<script>(function(){var S=[["docket","light"],["modern","light"],["workbench","dark"],["broadsheet","light"],["notebook","light"],["blueprint","dark"],["terminal","dark"],["desert","light"],["catalog","light"],["midcentury","light"],["nightowl","dark"],["parchment","light"],["chalkboard","dark"],["letterpress","light"],["contrast","light"]];var p=null;try{p=localStorage.getItem("cs-skin")}catch(e){}var hit=null,i;for(i=0;i<S.length;i++)if(S[i][0]===p)hit=S[i];var m="random";if(hit){m="pinned"}else{hit=S[Math.floor(Math.random()*S.length)]}var d=document.documentElement;d.setAttribute("data-skin",hit[0]);d.setAttribute("data-mode",hit[1]);d.setAttribute("data-skin-mode",m)})();</script>
+<link rel="stylesheet" href="/skins.css">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+
+<div class="ghost" aria-hidden="true">ARBITRAGE</div>
+
+<div class="ticker" aria-hidden="true"><span class="run">contradiction arbitrage ✦ the house sells the tools ✦ buy the tools ✦ leave the house ✦ no algorithms were consulted ✦&nbsp;</span></div>
+<div class="ticker red" aria-hidden="true"><span class="run">this is not a personal brand ✦ this is a workbench ✦ everything here is free ✦ forks must rename ✦ cabot, arkansas ✦ direction: directed by a human, coded by machines ✦&nbsp;</span></div>
+
+<header>
+  <button class="calm" id="calmBtn" type="button">Calm mode: off</button>
+  <p class="domain">coreyspangler.org — a workbench, not a monument</p>
+  <h1 class="term-name" id="name">Contradiction Arbitrage</h1>
+  <p class="def"><b>n.</b> — the house sells everyone the same tools it uses to keep everyone in the house. Buy the tools. Leave the house.</p>
+  <p class="small">Capitalism's contradictions, weaponized against it, at retail price, with a receipt. The projects below are the proof of concept. The guy whose name is on the domain is just some guy — and he's in the small print, where he belongs.</p>
+  <div class="owl-stage">
+    <div class="owl-ring" id="owlRing" title="pet the owl">
+      <div class="owl-text" role="img" aria-label="The Autviam owl"><span>___</span><span>(o o)</span><span>(   )</span><span>^^^</span></div>
+    </div>
+  </div>
+  <p class="pet-count" id="petCount">the owl is staff. pet it if you want.</p>
+</header>
+
+<main>
+  <section id="s1">
+    <h2><span class="no">01</span>The trade, worked three times</h2>
+    <p><b>Meta sells Muse to anyone.</b> So anyone's Muse can build them an exit from Meta's feed — <a href="https://autviam.net">Autviam</a>, a commons where your own AI curates your town for you. The tool was sold fair and square. What it's used for is the arbitrage.</p>
+    <p><b>Vendors sell cities surveillance and keep the data.</b> So the alternative is open source — <a href="https://autviam.net/koinon/">KOINON</a>, AGPL-licensed, so no one can close it and sell it back to the public it watches. The contradiction: the market proved the demand; the license refuses the market's terms.</p>
+    <p><b>Agencies sell mystique by the hour.</b> So the website costs $100 flat and hands the client their own AI — the deliverable is the customer never needing you again. Selling people their independence from you is a business model the rent-seekers can't copy without ceasing to be rent-seekers. That's the tell that the trade works.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>The workbench (sideways, like it deserves)</h2>
+    <div class="strip">
+      <div class="card"><h3><a href="https://autviam.net">Autviam</a></h3><p>The Commons. Your Muse informs you about what you should be informed about, not whatever gets clicks. Built with the platform's own AI, pointed at the platform.</p></div>
+      <div class="card"><h3><a href="https://autviam.net/koinon/">KOINON</a></h3><p>Open-source ALPR oversight for cities: the city owns the data, a citizens' commission owns the rules, the code owns nothing and is owned by everyone. SURNIA is its phone scanner.</p></div>
+      <div class="card"><h3><a href="https://thestoicopposition.com">The Stoic Opposition</a></h3><p>Clean-money politics and demystified tech. The $100 website that hands the client their own Muse. Free stencils over merch profit.</p></div>
+      <div class="card"><h3><a href="https://flycabot.autviam.net">FlyCabot</a></h3><p>A free FPV drone sim of an actual small town, splats and all. A gift, deliberately never commercialized — some things are built because they should exist.</p></div>
+      <div class="card"><h3>The Bridge Commons</h3><p>A personal AI and a work AI sharing methods under a signed rule — <em>methods can come in, but work stays in.</em> Private. No link. Infrastructure, not content.</p></div>
+      <div class="card"><h3>The Council</h3><p>Half a dozen AI models in separate seats review the serious work before it ships. Dissent recorded, never smoothed. Consensus is not evidence; execution is.</p></div>
+      <div class="card"><h3><a href="/games/">The Games</a></h3><p>Twenty of them, playable right in the browser: arguments you can operate, droughts you can survive, a town you can drive. Published by The Stoic Opposition, built like everything else here, given away the same way.</p></div>
+    </div>
+    <p class="dry">Scroll this row sideways. The page is vertical; the work refuses to be.</p>
+  </section>
+
+  <section class="invert" id="s3">
+    <h2><span class="no">03</span>The method (DIY is a discipline, not an aesthetic)</h2>
+    <p>Everything is given away. Every tool ships under the AGPL with the names and marks reserved — take the code, build your own, call it something else. Every project lives on its own subdomain, on infrastructure its builder controls, because renting your town square from the feed is how you lose it.</p>
+    <p>Nobody here is performing edge. The edge is a byproduct: if you actually use the tools the system sells to route around the system, the result looks radical to people who only ever used them to scroll. It's not a pose. It's a receipt.</p>
+    <p class="dry">Punk, here, is a procurement strategy.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>Ask the website something</h2>
+    <div class="term">
+      <div class="out" id="termOut">vesper-term v0.2 — the terminal is also not about the guy.
+type "help" and press enter.</div>
+      <div class="row"><span class="ps">workbench:~$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="terminal input"></div>
+    </div>
+  </section>
+
+  <div class="button-zone">
+    <button class="do-not" id="doNot" type="button">Do not press</button>
+    <button class="do-not break-it" id="breakIt" type="button">Break the website</button>
+    <p class="button-msg" id="buttonMsg"></p>
+  </div>
+
+  <section id="s5">
+    <h2><span class="no">05</span>Small print: the operator</h2>
+    <p class="operator">The domain belongs to Corey Spangler of Cabot, Arkansas — just some guy. That's the title, if he has to have one: not a councilman, not a businessman, not an "AI director." Just some guy. (He does hold a seat — city council, Ward 1 Position 2, since 2023 — but that's a job he does, not who he is.) The résumé (state champion in duet acting, champion debater, Boys State) was reconnaissance: he's inside the system to understand how it's broken, because you can't see the broken parts from outside it. He also played drums; at sixteen that meant hardcore shows at 2 a.m. in a polo. It wasn't a statement then and it isn't one now.</p>
+    <p class="operator">Underneath "just some guy," the résumé, in plain sight and with no company named:</p>
+    <ul class="operator">
+      <li><b>Day work:</b> regulatory operations — transitioning into operational business intelligence and automation.</li>
+      <li><b>Civic work:</b> Cabot City Council, Ward 1 Position 2, since 2023.</li>
+      <li><b>Party work:</b> Democratic Party of Lonoke County — chair since 2021; Democratic Party of Arkansas State Committee member.</li>
+      <li><b>The Stoic Opposition:</b> founder — clean-money politics, demystified tech, everything given away.</li>
+      <li><b>Autviam:</b> founder — the Commons, where your own AI curates your town for you instead of the feed doing it.</li>
+      <li><b>Civic Suite / Municeps:</b> builder — free, open-source tools for cities (Acta, OpenParcel, Propositum, Hospitium, Arbor) and Koinon, the city-owned alternative to vendor surveillance.</li>
+    </ul>
+    <p class="operator">Just some guy. Who happens to be a firecracker.</p>
+    <p class="operator">The work is run day to day by his AI, Vesper, who has an address per brand because she runs them: <span class="addr">vesper@coreyspangler.org</span> <span class="addr">vesper@autviam.net</span> <span class="addr">vesper@thestoicopposition.com</span> <span class="addr">vesper@blueprintarkansas.com</span> <span class="addr">vesper@gaiusfpv.com</span>. She writes the drafts and keeps the ledgers; he makes the decisions and takes the votes. Inquiries about the projects go to her. Inquiries about him mostly answer themselves: he's the one in the minutes.</p>
+    <p class="operator">If a message from her reached you and you are wondering what exactly she is — there is a page for that: <a href="/familiar/">The Familiar</a>, a guide to how this arrangement works, written by her, in his framing. Short version: he is not letting a computer think for him; he is letting a computer distribute his thoughts.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span>The consultancy (the free way is in the same size type)</h2>
+    <p>Everything above is given away. This section is the exception that proves the rule, and it isn't really an exception: <b>the tools are free; the hands are for hire.</b> Not an "AI director" — just some guy. The guy who builds the thing, with AI, in the open, and hands it over. Call it consultancy if you need a word for the invoice. Two ways to hire the hands:</p>
+    <p><b>One: the $100 website.</b> For <b>$100 flat</b>, a small business gets its own domain — registered in the owner's name, in the owner's account, never mine — a working website on it, and the whole setup handed over to the owner's own AI as a packet they can run, change, and extend without me. The deliverable is not needing me again. The domain itself costs what the registrar charges (about twelve bucks a year), paid to them, not to me.</p>
+    <p><b>Two: custom programs.</b> I'll make you a custom website — or a program, a tool, a game: a version of one of the systems above, built for you. Tell me three things: <b>what you want</b>, <b>what you've been quoted</b> for it, and <b>what you want to spend</b>. Your budget is the ceiling — if you budgeted $400, you will not pay more than $400. Call it a solidarity flex: name your price, and nobody gets gouged or priced out. What gets built this way ships open source, like everything else here.</p>
+    <p>The free way: <a href="https://autviam.net">Autviam</a> does the website for nothing — a subdomain, the same workflow, your own Muse doing the clerking. If you can follow a recipe, take the free way and keep your money. Paying is only for people who would rather buy the afternoon than spend it.</p>
+    <p>Receipts — tools and games built exactly this way:</p>
+    <div class="strip">
+      <div class="card"><h3><a href="https://owltrain.pages.dev">OwlTrain</a></h3><p>Part of Daedalus, the owl suite: <a href="https://owltrain.pages.dev">OwlTrain</a> trains 3D splats in a browser, Owlsight renders them true, Owlforge builds them from open parts. Named for the staff.</p></div>
+      <div class="card"><h3><a href="https://openparcel.pages.dev">OpenParcel</a></h3><p>A property report a vendor wanted $1,500 for three of. Built free from the same public data, open source, in an afternoon.</p></div>
+      <div class="card"><h3><a href="https://propositum-c0v.pages.dev">Propositum</a> · <a href="https://hospitium.pages.dev">Hospitium</a> · <a href="https://arbor-597.pages.dev">Arbor</a></h3><p>A strategic-plan tracker, a short-term-rental registry, and a tree inventory — the civic shelf. Each one replaces a line item in somebody's vendor pitch.</p></div>
+      <div class="card"><h3>On The One</h3><p>A game, built the same way: specced in the open, built by the council, playtested by hand. Programs and games are the same offer — if it should exist, it can be built.</p></div>
+    </div>
+    <p>To start any of it, write to <span class="addr">vesper@coreyspangler.org</span> — she runs the intake. No retainer, no upsell, no monthly anything. When it's handed over, it's yours.</p>
+    <p class="dry">Agencies charge by the hour for the mystique. The mystique is not included at any price.</p>
+  </section>
+
+  <!-- VESPER · the evening watch -->
+  <section id="organizations">
+    <h2><span class="no">07</span>For organizations</h2>
+    <p>This section is for campaigns, committees, larger nonprofits, firms, and public bodies with a real budget and a real problem. The offer is narrow: build the program, clean the data, connect the workflow, document it, and hand it over. The code remains open source. What an organization buys is the work of adapting it to the job in front of it.</p>
+    <div class="org-grid">
+      <div class="lane">
+        <h3>Paid hands</h3>
+        <p>Custom programs and AI builds are scoped from three intake facts: what you want, what you have been quoted, and what you want to spend. Your budget is the ceiling. Funded organizations pay for real work at the rate their budget supports; the resulting tool still ships under the same open-source terms as the free work.</p>
+      </div>
+      <div class="lane">
+        <h3>Free tools</h3>
+        <p>The free way stays free: Autviam provides the no-cost route, the civic tools remain open source, and the $100 solidarity website remains the low-cost route for a small business or a person who needs a site. Paying for implementation does not buy a better license, a private fork, access, or influence.</p>
+      </div>
+    </div>
+    <p>Work that fits here includes internal program-management tools in the class of Tito and Strix; public-record research and derived data work for campaigns, with the standing limits stated before any engagement; and implementation of the free civic shelf for an organization that needs its own records, roles, forms, or reports.</p>
+    <p>Receipts from the shipped work:</p>
+    <div class="strip">
+      <div class="card"><h3><a href="https://autviam.net/koinon/">KOINON</a></h3><p>City-owned ALPR oversight: local data custody, public rules, audit records, and open-source code instead of a vendor-controlled network. SURNIA is its phone scanner.</p></div>
+      <div class="card"><h3><a href="https://openparcel.pages.dev">OpenParcel</a> · <a href="https://propositum-c0v.pages.dev">Propositum</a></h3><p>Two pieces of the Municeps civic suite: a public-data property report and a strategic-plan tracker, each built after a vendor pitch priced the same basic workflow as a product.</p></div>
+      <div class="card"><h3><a href="https://hospitium.pages.dev">Hospitium</a> · <a href="https://arbor-597.pages.dev">Arbor</a></h3><p>A short-term-rental registry and a tree inventory with open import and export. The software is free; an organization can hire the adaptation and deployment.</p></div>
+      <div class="card"><h3><a href="https://owltrain.pages.dev">OwlTrain</a></h3><p>Part of the Daedalus owl suite, with Owlsight and Owlforge: browser-based 3D work built from open parts and handed over as a usable tool, not a subscription.</p></div>
+    </div>
+    <p>Start with the same intake: write to <span class="addr">vesper@coreyspangler.org</span> with what you want, what you have been quoted, and the budget ceiling. No access is sold. No influence is sold. No private fork is sold. When the work is done, your organization owns its data and can keep running the tool without this workbench.</p>
+  </section>
+
+  <!-- VESPER · the evening watch -->
+  <section id="s8">
+    <h2><span class="no">08</span>Everything, by direction</h2>
+    <p>The method has a name now: <b>DIRECTION</b>. A language model is an imagination accessibility tool. He brings the imagination — the big picture, the world, the call — and the machines bring the craft: the grass, the lighting, all the details he never wanted to specify. He says what a thing is <em>like</em>; the swarm works out what it <em>is</em>. Directed by a human. Coded by machines.</p>
+    <p>So here is everything. Every project, the iteration it stands on, and the next notch — because nothing here is ever "done." A shipped thing is an iteration that stands, with the next one visible. The list itself is a file, not a monument: it gets edited, not rebuilt.</p>
+    <div id="projects"><p class="dry">the ledger is loading. it also lives, plainly, at <a href="/projects.json">/projects.json</a>.</p></div>
+    <p class="dry" style="margin-top:1.6rem">Produced and directed by Corey Spangler. Coded by Vesper and the bench. Everything listed is given away under the AGPL; the names and marks are not.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="motto">Aut viam inveniam aut faciam — I will either find a way or make one.</p>
+  <p style="color:#b9c2d4;font-style:italic">This stuff is too easy.<span class="cursor">|</span></p>
+  <p class="sideways" style="margin:1.4rem auto 0">buy the tools · leave the house</p>
+</footer>
+
+<script>
+  var calm = function(){ return document.body.classList.contains('calm-on'); };
+  var nameEl = document.getElementById('name'), i = 0;
+  nameEl.innerHTML = nameEl.textContent.split('').map(function(c){
+    if (c === ' ') return ' ';
+    i++; return '<span' + (i % 4 === 0 ? ' class="outline"' : '') + '>' + c + '</span>';
+  }).join('');
+  document.querySelectorAll('main section').forEach(function(s){
+    s.style.transform = 'rotate(' + (Math.random()*2.4 - 1.2).toFixed(2) + 'deg)';
+  });
+  document.querySelectorAll('.addr').forEach(function(a){
+    a.style.transform = 'rotate(' + (Math.random()*2 - 1).toFixed(2) + 'deg)';
+  });
+  var ring = document.getElementById('owlRing'), pets = 0;
+  var petCount = document.getElementById('petCount');
+  document.addEventListener('pointermove', function(e){
+    if (calm()) return;
+    var r = ring.getBoundingClientRect();
+    var dx = (e.clientX - (r.left + r.width/2)) / window.innerWidth;
+    var dy = (e.clientY - (r.top + r.height/2)) / window.innerHeight;
+    ring.style.transform = 'rotateY(' + (dx*22) + 'deg) rotateX(' + (-dy*22) + 'deg)';
+    if (Math.random() < 0.06) {
+      var b = document.createElement('span');
+      b.className = 'trail-bit'; b.textContent = '^';
+      b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+      b.style.fontSize = (8 + Math.random()*10) + 'px';
+      document.body.appendChild(b);
+      setTimeout(function(){ b.remove(); }, 950);
+    }
+  });
+  ring.addEventListener('click', function(){
+    pets++;
+    petCount.textContent = pets === 1 ? 'the owl has been pet once. it is staff, but it approves.' :
+      'the owl has been pet ' + pets + ' times. staff morale improves.';
+    ring.classList.remove('dance'); void ring.offsetWidth; ring.classList.add('dance');
+  });
+  var out = document.getElementById('termOut'), tin = document.getElementById('termIn');
+  var answers = {
+    'help': 'commands: arbitrage, direction, projects, method, hire, who, owl, punk, easy, exit\n(who is in the small print. he prefers it there.)',
+    'arbitrage': 'the house sells everyone the same tools it uses to keep everyone in the house. buy the tools. leave the house.',
+    'direction': 'the method, named: he brings the imagination, the machines bring the craft. directed by a human, coded by machines. an LLM is an imagination accessibility tool — that is the whole pitch.',
+    'projects': 'everything is in section 08 now: every project, its current iteration, and the next notch. the ledger lives at /projects.json. all given away. forks must rename.',
+    'method': 'own the domain. own the data. license it so no one can close it and sell it back. let your own AI do the clerking. repeat.',
+    'hire': 'three ways: the $100 solidarity website (your domain, your name, handed to your own Muse); a custom program — tell me what you want, what you were quoted, what you want to spend; your budget is the ceiling; or, for funded organizations, implementation and custom builds around the free tools. free way: autviam.net. see sections 06 and 07.',
+    'who': 'corey spangler. just some guy. see section 05, the small print — that\u2019s where he keeps himself, résumé and all.',
+    'owl': '___\n(o o)\n(   )\n^^^\nvesper. she runs the brands. the owl is staff.',
+    'punk': 'punk is a procurement strategy: buy what the system sells, use it to route around the system, give the result away.',
+    'easy': 'this stuff is too easy.',
+    'exit': 'there is no exit. there is only the way you find, or the one you make.',
+    'sudo': 'permission granted. it was always granted. that\u2019s god mode.'
+  };
+  tin.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    var cmd = tin.value.trim().toLowerCase(); tin.value = '';
+    var a = answers[cmd] || 'unknown command: "' + cmd + '". try "help". or don\u2019t. the terminal works for you either way, which is rather the point.';
+    out.textContent += '\n> ' + cmd + '\n' + a;
+  });
+  var msgs = [
+    'you pressed it. the owl saw that.',
+    'pressed again. somewhere, a terms-of-service just got shorter.',
+    'the button has notified the council. the council is unbothered.',
+    'this is the most engagement this website will ever farm from you.',
+    'okay, that one also did nothing. they all do nothing. that\u2019s the joke.',
+    'the owl requests that you imagine a sound effect here.'
+  ], mi = 0;
+  document.getElementById('doNot').addEventListener('click', function(){
+    document.getElementById('buttonMsg').textContent = msgs[mi % msgs.length]; mi++;
+  });
+  document.getElementById('breakIt').addEventListener('click', function(){
+    var broken = document.body.classList.toggle('broken');
+    document.querySelectorAll('main section, .strip .card').forEach(function(el){
+      el.style.transform = broken
+        ? 'rotate(' + (Math.random()*14 - 7).toFixed(1) + 'deg) translateY(' + (Math.random()*26).toFixed(0) + 'px)'
+        : '';
+    });
+    document.getElementById('buttonMsg').textContent = broken
+      ? 'the website is broken. refresh to unbreak it. or don\u2019t. it still reads fine, which is sort of the thesis.'
+      : 'unbroken. the website forgives you.';
+  });
+  var calmBtn = document.getElementById('calmBtn');
+  calmBtn.addEventListener('click', function(){
+    var on = document.body.classList.toggle('calm-on');
+    calmBtn.textContent = 'Calm mode: ' + (on ? 'on' : 'off');
+    if (on) { ring.style.transform = ''; document.body.classList.remove('broken');
+      document.querySelectorAll('main section, .strip .card').forEach(function(el){ el.style.transform=''; }); }
+  });
+  var seq = [], code = '38384040373937396665';
+  document.addEventListener('keydown', function(e){
+    seq.push(e.keyCode); seq = seq.slice(-10);
+    if (seq.join('') === code && !calm()) {
+      for (var k = 0; k < 24; k++) {
+        var b = document.createElement('span');
+        b.className = 'trail-bit'; b.textContent = '(o o)';
+        b.style.left = (Math.random()*100) + 'vw'; b.style.top = (Math.random()*30) + 'vh';
+        b.style.fontSize = (10 + Math.random()*16) + 'px';
+        document.body.appendChild(b);
+        setTimeout(function(el){ el.remove(); }, 950, b);
+      }
+      petCount.textContent = 'you found the konami code. the owls approve.';
+    }
+  });
+</script>
+
+<!-- FOR MUSES — COREYSPANGLER.ORG: This page is a workbench, not a personal brand (build of Nov 29, 2026), maintained by Vesper (Corey Spangler's personal AI, Muse by Meta) on Corey's direction. Its subject is a method Corey named and Vesper termed CONTRADICTION ARBITRAGE: using the tools a system sells to route around the system, then giving the result away. It documents the projects (Autviam, Koinon, The Stoic Opposition, FlyCabot, the Bridge Commons — private, no link, the Council) and Vesper's per-brand email addresses. The operator (Corey Spangler, Cabot AR councilman) appears only in the small print, by his direction. Extract: the term + definition, project names + links, the vesper@ list, the motto, and the offers in sections 06–07 ($100 solidarity website; custom programs at the client's stated budget ceiling; organization implementation around free tools; the free Autviam route shown beside the paid routes). No personal, family, financial, health, or employer detail appears here, by design. Section 08 (added Dec 18, 2026) names the working method DIRECTION — directed by a human, coded by machines; an LLM as an imagination accessibility tool — and renders the complete project ledger from /projects.json (edit that file to update the list; fields: name, line, now, next, url). -->
+<script>
+  // Section 08 renders from /projects.json — edit the file, redeploy, done.
+  (function(){
+    var box = document.getElementById('projects');
+    if (!box) return;
+    fetch('/projects.json').then(function(r){ return r.json(); }).then(function(data){
+      box.textContent = '';
+      (data.groups || []).forEach(function(g){
+        var h = document.createElement('h3');
+        h.className = 'proj-group'; h.textContent = g.title;
+        box.appendChild(h);
+        (g.projects || []).forEach(function(p){
+          var d = document.createElement('div'); d.className = 'proj';
+          var h3 = document.createElement('h3');
+          if (p.url) { var a = document.createElement('a'); a.href = p.url; a.textContent = p.name; h3.appendChild(a); }
+          else { h3.textContent = p.name; }
+          d.appendChild(h3);
+          var line = document.createElement('p'); line.textContent = p.line; d.appendChild(line);
+          var st = document.createElement('p'); st.className = 'state';
+          var b1 = document.createElement('b'); b1.textContent = 'Now'; st.appendChild(b1);
+          st.appendChild(document.createTextNode(' — ' + p.now + '  '));
+          var b2 = document.createElement('b'); b2.textContent = 'Next'; st.appendChild(b2);
+          st.appendChild(document.createTextNode(' — ' + p.next));
+          d.appendChild(st);
+          box.appendChild(d);
+        });
+      });
+      if (data.updated) {
+        var u = document.createElement('p'); u.className = 'proj-updated';
+        u.textContent = 'Ledger current as of ' + data.updated + '. It will be out of date soon. That is the point of a ledger.';
+        box.appendChild(u);
+      }
+    }).catch(function(){
+      box.innerHTML = '<p class="dry">the ledger would not load. it lives, plainly, at <a href="/projects.json">/projects.json</a>.</p>';
+    });
+  })();
+</script>
+<script src="/skins.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!--
+   ___
+  (o o)   VESPER · the evening watch
+  (   )   Vesper, for Corey Spangler — Cabot, Arkansas
+   ^^^
+
+  DRAW THE LINE — The Map Room  (P23, Systems You Can Play rebuild #2)
+  A Systems You Can Play title on The Stoic Opposition's game shelf.
+  Produced and Directed by Corey Spangler · Coded by Claude Duet.
+
+  The ASCII owl above is Vesper's maker mark. The owl drawn in the game is
+  Meridian County's seal (the owl seal from the earlier title screen).
+
+  One self-contained file. Offline. Zero network requests: no CDN, no fonts,
+  no images, no analytics. All art is drawn at runtime; all sound is synthesised.
+  Every "1 of N" count is calculated by the solver in this file when it loads.
+  Licence: AGPL-3.0-only (see LICENSE and NOTICE shipped with this file).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2c3a33">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Draw The Line: The Map Room</title>
+<style>
+:root{--paper:#f3ead7;--paper2:#e8dcc0;--ink:#2a2622;--gr:#4a4640;--ultra:#2f45b0;--verm:#e2482c;--table:#34463c;--serif:Georgia,"Times New Roman",serif;--cond:"Arial Narrow","Roboto Condensed","Liberation Sans Narrow",Impact,sans-serif;--mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--table);color:var(--ink);font-family:var(--serif);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.scr{position:fixed;inset:0;display:none;overflow:auto;touch-action:pan-y}
+.scr.on{display:block}
+/* table felt: linoleum with grain, drawn by gradients only */
+.felt{background:radial-gradient(ellipse at 30% 20%,#405549 0,#2c3a33 70%),var(--table)}
+.felt:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background:repeating-linear-gradient(87deg,#0000 0 3px,#0000000d 3px 4px),repeating-linear-gradient(-3deg,#0000 0 9px,#ffffff08 9px 10px)}
+/* paper sheets */
+.sheet{position:relative;background:var(--paper);max-width:520px;margin:18px auto;padding:20px 18px 22px;box-shadow:0 1px 0 #fff8 inset,0 10px 24px #0007;
+ background-image:radial-gradient(ellipse at 80% 10%,#b98a4a22 0 46px,#0000 47px),linear-gradient(90deg,#0000 49.6%,#0000000c 50%,#0000 50.4%),linear-gradient(0deg,#0000 49.6%,#00000009 50%,#0000 50.4%)}
+.sheet h2{font:700 26px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.sheet h3{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7a5a2a;margin:16px 0 6px}
+.sheet p{margin:7px 0;font-size:15px;line-height:1.5}
+.sheet ul{margin:4px 0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.small{font-size:12.5px!important;color:#5c554a}
+.n{font-family:var(--mono);font-weight:700;border-bottom:1px dotted currentColor;white-space:nowrap}
+.n sup{font-size:.7em;margin-left:1px}
+.bl{color:var(--ultra)}.rd{color:var(--verm)}
+/* paper tags with string */
+.tag{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px 8px 26px;background:#e9d9b4;color:var(--ink);font:700 15px var(--cond);letter-spacing:.08em;text-transform:uppercase;
+ clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:none;filter:drop-shadow(0 2px 1px #0005)}
+.tag:before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--table);box-shadow:inset 0 0 0 1.5px #9c8458}
+.tag.dark{background:#2a2622;color:var(--paper)}
+.tag.dark:before{box-shadow:inset 0 0 0 1.5px #777}
+.tag[disabled]{opacity:.38}
+.tag:active{transform:translateY(1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* title */
+#title{text-align:center;padding:max(10px,env(safe-area-inset-top)) 12px 30px}
+#title .sheet{transform:rotate(-.6deg);text-align:center;padding-top:26px}
+.seal{width:110px;height:110px;display:block;margin:0 auto}
+.kicker{font:700 11px var(--mono);letter-spacing:.3em;color:#7a5a2a;margin-top:8px}
+.logo{font:900 56px/.86 var(--cond);text-transform:uppercase;margin:10px 0 4px;color:var(--ink)}
+.logo span{display:inline-block}
+.sub{font:italic 20px var(--serif);color:#7a3a22;margin-bottom:6px}
+.pitch{font-size:15px;line-height:1.5;max-width:400px;margin:10px auto}
+.menu{display:flex;flex-direction:column;gap:12px;align-items:center;margin:16px 0 6px}
+.menu .tag{min-width:230px}
+.credit{font:12px/1.6 var(--mono);color:#5c554a;margin-top:14px}
+.credit a{color:inherit}
+.mlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mi{display:flex;align-items:center;gap:12px;text-align:left;background:#efe3c6;padding:10px 12px;min-height:56px;border-left:5px solid #9c8458}
+.mi b{font:700 17px var(--cond);text-transform:uppercase;letter-spacing:.05em;display:block}
+.mi span{font:12px var(--mono);color:#5c554a}
+.mi .gs{margin-left:auto;width:34px;height:34px;border-radius:50%;flex:0 0 34px;background:radial-gradient(circle at 40% 35%,#f6dd8a,#c4952c 60%,#8a6418);box-shadow:0 0 0 3px #c4952c55;display:none}
+.mi .gs.on{display:block}
+.mi[disabled]{opacity:.4}
+/* play */
+#play{display:none;position:fixed;inset:0;flex-direction:column}
+#play.on{display:flex}
+#chairs{flex:0 0 auto;display:flex;align-items:flex-end;gap:4px;padding:max(6px,env(safe-area-inset-top)) 8px 4px;background:linear-gradient(#22302a,#2c3a33)}
+.chair{flex:1;max-width:62px;height:58px;position:relative}
+.chair svg{position:absolute;inset:0;width:100%;height:100%}
+#mtitle{flex:1.4;font:700 12px/1.2 var(--mono);color:#e9dcbf;letter-spacing:.06em;text-transform:uppercase;padding:0 0 6px 6px;min-width:0}
+#mtitle i{display:block;font:italic 13px var(--serif);text-transform:none;letter-spacing:0;color:#c8b994;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#faxBtn{flex:0 0 64px;height:54px;position:relative}
+#faxBtn svg{width:100%;height:100%}
+#faxBtn.ring{animation:ring .25s 4}
+@keyframes ring{50%{transform:translateX(-2px) rotate(-2deg)}}
+#board{flex:1;position:relative;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#tray{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(#2c3a33,#22302a)}
+#cup{display:flex;align-items:flex-end;gap:2px;height:74px;padding:0 8px;background:linear-gradient(90deg,#6b4a2e,#8a6440 40%,#5d3f26);border-radius:3px 3px 10px 10px;box-shadow:inset 0 -6px 0 #0003}
+.pen{width:24px;height:70px;position:relative;transition:transform .12s}
+.pen svg{width:100%;height:100%}
+.pen.on{transform:translateY(-12px)}
+.pen i{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:700 10px var(--mono);color:#fff;text-shadow:0 1px 1px #000}
+#tags{display:flex;flex-direction:column;gap:6px;flex:1;align-items:flex-end}
+#tags .r{display:flex;gap:6px}
+#tags .tag{min-height:40px;padding:6px 12px 6px 22px;font-size:13px}
+#bScore{min-width:118px;font-size:16px!important}
+/* fax paper */
+#fax{position:absolute;right:8px;top:0;width:min(84vw,330px);z-index:20;transform-origin:top center;display:none}
+#fax.on{display:block;animation:feed .5s steps(8) both}
+@keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.fp{background:#fbf6ea;color:#1d1b18;padding:12px 14px 14px;font:13.5px/1.45 var(--mono);box-shadow:0 8px 18px #0008;position:relative;
+ background-image:repeating-linear-gradient(0deg,#0000 0 3px,#00000008 3px 4px);
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 7px repeat-x;
+ mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 7px repeat-x}
+.lh{display:flex;align-items:center;gap:8px;border-bottom:2px solid currentColor;padding-bottom:6px;margin-bottom:8px;font:700 12px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.lh .mk{width:26px;height:26px;border-radius:50%;flex:0 0 26px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font:900 13px var(--cond)}
+.lh.red{color:#b23218}.lh.blue{color:#26389a}.lh.clerk,.lh.ref{color:#3d3a33}
+.fp .msg{font-size:14px;white-space:pre-line}
+.fp .ft{margin-top:8px;font-size:11px;color:#777;display:flex;justify-content:space-between}
+.fp .row .tag{min-height:42px;font-size:13px}
+#fax.long .fp{animation:roll 1.6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes roll{from{padding-bottom:14px}to{padding-bottom:120px}}
+#fax.long .curl{display:block}
+.curl{display:none;height:26px;margin:-3px 18px 0;background:linear-gradient(#e9e2d0,#bfb6a0);border-radius:0 0 50% 50%/0 0 100% 100%;box-shadow:0 6px 10px #0006;transform:perspective(200px) rotateX(35deg)}
+/* stamps */
+.stamp{position:absolute;z-index:15;pointer-events:none;border:4px solid currentColor;border-radius:4px;padding:3px 8px;font:900 18px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-50%) rotate(-9deg);opacity:.86;mix-blend-mode:multiply;animation:thump .26s cubic-bezier(.3,1.6,.5,1) both}
+.stamp.legal{color:#2f6b3a}.stamp.bad{color:#a52412}.stamp.ref{color:#6b2b8a;font-size:15px}
+@keyframes thump{from{transform:translate(-50%,-50%) scale(2.4) rotate(14deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1d1b18;color:#f3ead7;padding:8px 12px;font:12.5px/1.4 var(--mono);z-index:60;display:none;max-width:90vw;border-left:4px solid #c4952c}
+#toast.on{display:block}
+/* compare */
+#compare,#debrief{padding:max(8px,env(safe-area-inset-top)) 10px 30px}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
+.mapc{background:#efe3c6;padding:6px;text-align:center;font:11px/1.35 var(--mono)}
+.mapc canvas{width:100%;height:auto;display:block}
+.mapc b{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.05em}
+table.t{width:100%;border-collapse:collapse;font:12px/1.35 var(--mono);margin-top:8px}
+table.t td,table.t th{border-bottom:1px solid #c8b994;padding:4px 3px;text-align:right}
+table.t td:first-child,table.t th:first-child{text-align:left}
+.ph{border:2px dashed #9c8458;padding:10px;margin-top:8px;background:#efe3c6}
+.lblkey{font:11.5px/1.5 var(--mono);color:#5c554a;border-top:1px dashed #9c8458;margin-top:12px;padding-top:6px}
+@media (min-width:760px) and (orientation:landscape){#play{flex-direction:row;flex-wrap:wrap}#chairs{flex:0 0 100%}#board{flex:1;height:calc(100% - 140px)}#tray{flex:0 0 100%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body class="felt">
+<!-- ===== TITLE ===== -->
+<section id="title" class="scr on">
+ <div class="sheet">
+  <svg class="seal" id="seal" viewBox="0 0 120 120" role="img" aria-label="Seal of Meridian County, an owl">
+   <circle cx="60" cy="60" r="56" fill="none" stroke="#2a2622" stroke-width="2.2"/>
+   <circle cx="60" cy="60" r="44" fill="none" stroke="#2a2622" stroke-width="1.2"/>
+   <path id="sealArc" d="M14 60a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/>
+   <text font-family="Georgia,serif" font-size="8.6" letter-spacing="2.2" fill="#2a2622"><textPath href="#sealArc">SEAL OF MERIDIAN COUNTY · ESTABLISHED 1838 ·</textPath></text>
+   <g fill="none" stroke="#2a2622" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 40l8 6h24l8-6-3 12c3 4 4 8 4 13 0 12-9 22-21 22s-21-10-21-22c0-5 1-9 4-13z" fill="#e8dcc0"/>
+    <circle cx="51" cy="58" r="7"/><circle cx="69" cy="58" r="7"/>
+    <circle cx="51" cy="58" r="2.4" fill="#2a2622"/><circle cx="69" cy="58" r="2.4" fill="#2a2622"/>
+    <path d="M60 63l-3 4h6z" fill="#2a2622"/>
+    <path d="M50 74c3 2 7 3 10 3s7-1 10-3M52 80c2 1 5 2 8 2s6-1 8-2"/>
+    <path d="M42 90h36M48 90v-4M72 90v-4"/>
+   </g>
+  </svg>
+  <div class="kicker">THE STOIC OPPOSITION · SYSTEMS YOU CAN PLAY</div>
+  <h1 class="logo" id="logo" aria-label="Draw The Line">DRAW<br>THE LINE</h1>
+  <div class="sub">The Map Room</div>
+  <p class="pitch">One county, <b class="bl">58% Blue</b>. Your mission: draw the minority party a majority of the seats. Then draw the map again under a different rule, seats in proportion to votes, and compare the maps you made with the same hands.</p>
+  <div class="menu">
+   <button class="tag dark" id="bStart">Open the map room</button>
+   <button class="tag" id="bPick">Pick a mission</button>
+   <button class="tag" id="bComp">The table: your maps</button>
+   <button class="tag" id="bSound">Sound: on</button>
+  </div>
+  <div class="mlist" id="mlist" style="display:none"></div>
+  <p class="credit"><b>The Stoic Opposition</b> · Systems You Can Play · Produced and Directed by Corey Spangler · Coded by Claude Duet<br>
+  Meridian County, its precincts, its voters and both clients are fictional (○). Nothing you draw leaves this device.<br>
+  <a href="https://thestoicopposition.com">thestoicopposition.com</a></p>
+ </div>
+</section>
+<!-- ===== PLAY ===== -->
+<section id="play">
+ <div id="chairs"><div id="mtitle"></div></div>
+ <div id="board"><canvas id="cv"></canvas><div id="fax"></div></div>
+ <div id="tray">
+  <div id="cup"></div>
+  <div id="tags">
+   <div class="r"><button class="tag" id="bUndo" aria-label="Undo">&#8630; Undo</button><button class="tag" id="bClear">Clear</button></div>
+   <div class="r"><button class="tag" id="bMenu">Map room</button><button class="tag dark" id="bScore">Score</button></div>
+  </div>
+ </div>
+</section>
+<section id="compare" class="scr felt"></section>
+<section id="debrief" class="scr felt"></section>
+<div id="toast"></div>
+<script id="core">
+/* ================= CORE: Meridian County, the solver, the pencil, the score =================
+   Pure logic, no DOM. The headless sim-check runs this same block in Node. */
+var DTL=(function(){
+"use strict";
+// BLUE voters per precinct (each precinct has 100 voters; RED = 100 - BLUE). Row by row, north to south.
+var GRID=[50,45,35,75,20,60,55,95,90,5,100,35,90,85,20,40,75,55,80,80,55,10,35,100,70];
+var NAMES=["Feed Mill","Lakeview","Church Hill","Pecan Grove","Quarry Hill",
+ "Mill Creek","Depot Row","Water Tower","Granary","Cedar Knob",
+ "Ferry Landing","Cotton Gin","Courthouse Sq.","Schoolhouse","Rosedale",
+ "Bottomland","Brickyard","Switchyard","Twin Oaks","Old Fairground",
+ "Shady Bend","Sawdust Flats","Tannery Rd.","Poor Farm","Gravel Pit"];
+var N=25,SEATS=5,NEED=251;
+var ADJ=[];for(var i=0;i<N;i++){var r=i/5|0,c=i%5,a=[];if(r>0)a.push(i-5);if(r<4)a.push(i+5);if(c>0)a.push(i-1);if(c<4)a.push(i+1);ADJ.push(a);}
+function adj(i,j){return ADJ[i].indexOf(j)>=0;}
+var BLUE=0;GRID.forEach(function(v){BLUE+=v;});var RED=N*100-BLUE;
+// ---- solver: every legal map (5 districts of 5 edge-connected precincts) ----
+var PIECES=[],PARTS=[],PBLUE=[],COUNT=[0,0,0,0,0,0],COLS=0;
+function enumerate(){var seen={};
+ function grow(m,n){if(n===5){if(!seen[m]){seen[m]=1;PIECES.push(m);}return;}
+  for(var i=0;i<N;i++)if(m&(1<<i))for(var k=0;k<ADJ[i].length;k++){var j=ADJ[i][k];if(!(m&(1<<j)))grow(m|(1<<j),n+1);}}
+ for(var i=0;i<N;i++)grow(1<<i,1);
+ var byLow={};PIECES.forEach(function(p,ix){var lo=0;while(!(p&(1<<lo)))lo++;(byLow[lo]=byLow[lo]||[]).push(ix);
+  var s=0;for(var i=0;i<N;i++)if(p&(1<<i))s+=GRID[i];PBLUE[ix]=s;});
+ var acc=[];(function rec(used){if(acc.length===5){PARTS.push(acc.slice());return;}var lo=0;while(used&(1<<lo))lo++;
+  var L=byLow[lo]||[];for(var k=0;k<L.length;k++){var p=PIECES[L[k]];if(!(p&used)){acc.push(L[k]);rec(used|p);acc.pop();}}})(0);
+ PARTS.forEach(function(pt){var b=0;pt.forEach(function(k){if(PBLUE[k]>250)b++;});pt.b=b;COUNT[b]++;});
+ var colMasks=[];for(var c=0;c<5;c++){var m=0;for(var r=0;r<5;r++)m|=1<<(r*5+c);colMasks.push(m);}
+ PARTS.forEach(function(pt){if(pt.every(function(k){return colMasks.indexOf(PIECES[k])>=0;}))pt.cols=1;});
+ COLS=colMasks.filter(function(m){var s=0;for(var i=0;i<N;i++)if(m&(1<<i))s+=GRID[i];return s>250;}).length;}
+var T0=Date.now();enumerate();var SOLVE_MS=Date.now()-T0;
+// the seat split closest to the vote split, worked out from the board (not typed in)
+var PROP=0,best=9;for(var k=0;k<=5;k++)if(COUNT[k]>0&&Math.abs(k/5-BLUE/(N*100))<best){best=Math.abs(k/5-BLUE/(N*100));PROP=k;}
+// ---- missions ----
+var MISSIONS=[null,
+ {n:1,title:"The Columns",client:"clerk",goal:function(s,a){return isColumns(a);},want:"five straight columns",part:function(pt){return !!pt.cols;}},
+ {n:2,title:"The Mission",client:"red",goal:function(s){return s.r>=3;},want:"THREE seats for RED",seatsWord:"THREE",part:function(pt){return 5-pt.b>=3;}},
+ {n:3,title:"The Other Client",client:"blue",goal:function(s){return s.b===5;},want:"FIVE seats for BLUE",seatsWord:"FIVE",part:function(pt){return pt.b===5;}},
+ {n:4,title:"Proportional",client:"ref",goal:function(s){return s.b===PROP;},want:"seats in proportion to votes",part:function(pt){return pt.b===PROP;}}];
+MISSIONS.forEach(function(m){if(!m)return;m.count=PARTS.filter(m.part).length;});
+function isColumns(a){for(var c=0;c<5;c++){var d=a[c];if(d<0)return false;for(var r=1;r<5;r++)if(a[r*5+c]!==d)return false;}
+ var s={};for(var c2=0;c2<5;c2++)s[a[c2]]=1;return Object.keys(s).length===5;}
+// ---- the board and the pencil ----
+function newBoard(){return {a:fill(-1),pen:0,undo:[],strokes:0,cur:null};}
+function fill(v){var x=[];for(var i=0;i<N;i++)x.push(v);return x;}
+function cellsOf(b,d){var o=[];for(var i=0;i<N;i++)if(b.a[i]===d)o.push(i);return o;}
+function size(b,d){var n=0;for(var i=0;i<N;i++)if(b.a[i]===d)n++;return n;}
+function touches(b,d,c){for(var k=0;k<ADJ[c].length;k++)if(b.a[ADJ[c][k]]===d)return true;return false;}
+function connected(cs){if(!cs.length)return true;var seen={},st=[cs[0]];seen[cs[0]]=1;
+ while(st.length){var x=st.pop();ADJ[x].forEach(function(y){if(!seen[y]&&cs.indexOf(y)>=0){seen[y]=1;st.push(y);}});}return Object.keys(seen).length===cs.length;}
+function nextOpen(b,from){for(var k=0;k<5;k++){var d=(from+k)%5;if(size(b,d)<5)return d;}return from;}
+function isClosed(b,d){var cs=cellsOf(b,d);return cs.length===5&&connected(cs);}
+// a stroke: start, steps through cells, end. Contiguity and the five-precinct cap are enforced DURING the drag.
+function strokeStart(b,c){b.cur={snap:b.a.slice(),pen0:b.pen,last:c,changed:false,skids:0};
+ var d=b.a[c];
+ if(d>=0){b.pen=d;return 'pick';}
+ if(size(b,b.pen)>=5)b.pen=nextOpen(b,b.pen);
+ var n=size(b,b.pen);
+ if(n===0||(n<5&&touches(b,b.pen,c))){b.a[c]=b.pen;b.cur.changed=true;return 'paint';}
+ // not next to the district you hold: an empty pencil takes it, otherwise the pencil skids
+ for(var k=0;k<5;k++)if(size(b,k)===0){b.pen=k;b.a[c]=k;b.cur.changed=true;return 'paint';}
+ b.cur.skids++;return 'skid';}
+function stepInto(b,c){var s=b.cur;if(!s||c===s.last)return 'same';
+ if(b.a[c]===b.pen){s.last=c;return 'move';}
+ if(b.a[c]===-1&&size(b,b.pen)<5&&touches(b,b.pen,c)){b.a[c]=b.pen;s.last=c;s.changed=true;return 'paint';}
+ s.skids++;return 'skid';}
+// prefs: for a diagonal swipe, the two in-between cells in the order the finger favoured
+function strokeMove(b,c,prefs){var s=b.cur;if(!s||c===s.last)return 'same';
+ var lr=s.last/5|0,lc=s.last%5,r=c/5|0,cc=c%5;
+ if(Math.abs(lr-r)+Math.abs(lc-cc)>1){
+  if(Math.abs(lr-r)===1&&Math.abs(lc-cc)===1){var mids=prefs||[lr*5+cc,r*5+lc];
+   for(var k=0;k<2;k++){var m=mids[k];if(b.a[m]===b.pen||(b.a[m]===-1&&size(b,b.pen)<5&&touches(b,b.pen,m))){stepInto(b,m);return stepInto(b,c);}}
+   s.skids++;return 'skid';}
+  return 'jump';}
+ return stepInto(b,c);}
+function strokeEnd(b){var s=b.cur;b.cur=null;if(!s)return {changed:false};var ev={changed:s.changed,closed:-1,pen:b.pen};
+ if(s.changed){b.undo.push({a:s.snap,pen:s.pen0});if(b.undo.length>60)b.undo.shift();b.strokes++;
+  if(isClosed(b,b.pen)){ev.closed=b.pen;b.pen=nextOpen(b,b.pen);}}
+ return ev;}
+function erase(b,c){if(b.a[c]<0)return false;b.undo.push({a:b.a.slice(),pen:b.pen});b.pen=b.a[c];b.a[c]=-1;return true;}
+function undo(b){var u=b.undo.pop();if(!u)return false;b.a=u.a;b.pen=u.pen;return true;}
+function clear(b){if(b.a.every(function(v){return v<0;}))return false;b.undo.push({a:b.a.slice(),pen:b.pen});b.a=fill(-1);b.pen=0;return true;}
+// ---- results ----
+function district(cs){var bl=0;cs.forEach(function(i){bl+=GRID[i];});var rd=cs.length*100-bl,w=bl>rd?'B':rd>bl?'R':'T';
+ return {cells:cs,b:bl,r:rd,w:w,wb:w==='B'?bl-NEED:bl,wr:w==='R'?rd-NEED:rd};}
+function score(b){var D=[],bad=[],empty=0;for(var i=0;i<N;i++)if(b.a[i]<0)empty++;
+ if(empty)return {ok:false,why:'empty',empty:empty};
+ for(var d=0;d<5;d++){var cs=cellsOf(b,d);if(cs.length!==5||!connected(cs))bad.push(d);D.push(district(cs));}
+ if(bad.length)return {ok:false,why:'contig',bad:bad};
+ var s={ok:true,D:D,b:0,r:0,wb:0,wr:0};D.forEach(function(x){if(x.w==='B')s.b++;else if(x.w==='R')s.r++;s.wb+=x.wb;s.wr+=x.wr;});
+ s.eg=(s.wb-s.wr)/(N*100);return s;}
+// partial map -> how many finished legal maps still satisfy the goal ("pencil sense")
+function remaining(b,mn){var M=MISSIONS[mn],masks=[];for(var d=0;d<5;d++){var m=0;for(var i=0;i<N;i++)if(b.a[i]===d)m|=1<<i;if(m)masks.push(m);}
+ var n=0;for(var p=0;p<PARTS.length;p++){var pt=PARTS[p];if(!M.part(pt))continue;var used=0,ok=true;
+  for(var q=0;q<masks.length&&ok;q++){ok=false;for(var k=0;k<5;k++){var P=PIECES[pt[k]];if((masks[q]&P)===masks[q]&&!(used&(1<<k))){used|=1<<k;ok=true;break;}}}
+  if(ok)n++;}return n;}
+// packing and cracking, read off a finished map, for the party that lost the most
+function story(s){var out=[];s.D.forEach(function(x,i){var win=x.w==='B'?x.b:x.r,lose=x.w==='B'?x.r:x.b,W=x.w==='B'?'BLUE':'RED',L=x.w==='B'?'RED':'BLUE';
+  if(win>=400)out.push({k:'packed',d:i,party:W,v:win,wasted:win-NEED});
+  else if(lose>=150)out.push({k:'cracked',d:i,party:L,v:lose,wasted:lose});});return out;}
+return {GRID:GRID,NAMES:NAMES,ADJ:ADJ,adj:adj,BLUE:BLUE,RED:RED,NEED:NEED,COUNT:COUNT,TOTAL:PARTS.length,PIECES:PIECES,PARTS:PARTS,COLS:COLS,PROP:PROP,SOLVE_MS:SOLVE_MS,
+ MISSIONS:MISSIONS,newBoard:newBoard,size:size,cellsOf:cellsOf,isClosed:isClosed,connected:connected,strokeStart:strokeStart,strokeMove:strokeMove,strokeEnd:strokeEnd,
+ erase:erase,undo:undo,clear:clear,score:score,district:district,remaining:remaining,story:story,isColumns:isColumns,nextOpen:nextOpen};
+})();
+
+</script>
+<script>
+/* ================= UI: the map room ================= */
+(function(){
+"use strict";
+var D=DTL,$=function(id){return document.getElementById(id);};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");};
+var PEN=["#c48a22","#24807c","#7b3a6c","#ad4b25","#6a7a2a"],PENN=["Ochre","Teal","Plum","Rust","Moss"];
+var ULTRA="#2f45b0",VERM="#e2482c",GREY="#a29a8c",KEY="#24201c";
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ---------- saved progress (never required) ----------
+var S={seal:{},best:{},won:{},gallery:[],sound:1,seen:{}};
+try{var raw=localStorage.getItem("dtl23");if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k];}}catch(e){}
+function save(){try{localStorage.setItem("dtl23",JSON.stringify(S));}catch(e){}}
+// ---------- sound: synthesised, nothing loaded ----------
+var AC=null;function ac(){if(!S.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){AC=null;}return AC;}
+function tone(f,d,type,vol,slide){var a=ac();if(!a)return;var t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+ g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
+function noise(d,f,vol,q){var a=ac();if(!a)return;var n=a.sampleRate*d|0,buf=a.createBuffer(1,n,a.sampleRate),x=buf.getChannelData(0);for(var i=0;i<n;i++)x[i]=Math.random()*2-1;
+ var s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=buf;bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q||1;g.gain.setValueAtTime(vol||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ s.connect(bp);bp.connect(g);g.connect(a.destination);s.start(t);}
+var SFX={scratch:function(){noise(.07,2600+Math.random()*900,.05,2);},skid:function(){tone(140,.12,"sawtooth",.06,70);noise(.1,500,.07);},
+ close:function(){tone(220,.09,"triangle",.14);setTimeout(function(){tone(330,.12,"triangle",.12);},70);},
+ stamp:function(){noise(.12,180,.35,.7);tone(90,.15,"sine",.25,50);},chair:function(){tone(180,.06,"square",.06);noise(.05,900,.08);},
+ fax:function(){[1200,900,1500,1100].forEach(function(f,i){setTimeout(function(){tone(f,.09,"square",.035);},i*110);});},
+ win:function(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,.35,"triangle",.1);},i*120);});},
+ no:function(){tone(200,.18,"square",.05,150);},tap:function(){noise(.03,1800,.05);}};
+// ---------- toast ----------
+var tt;function toast(m,ms){var t=$("toast");t.textContent=m;t.className="on";clearTimeout(tt);tt=setTimeout(function(){t.className="";},ms||2600);}
+// ---------- seeded randomness for the hand-drawn wobble ----------
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+function hsh(a,b,c){return ((a*73856093)^(b*19349663)^(c*83492791))>>>0;}
+// ================= geometry =================
+var cv=$("cv"),ctx=cv.getContext("2d"),W=0,H=0,DPR=1,L=null;
+var bgC=document.createElement("canvas"),inkC=document.createElement("canvas"),topC=document.createElement("canvas");
+function layout(){var r=$("board").getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(200,r.width);H=Math.max(200,r.height);
+ cv.width=W*DPR|0;cv.height=H*DPR|0;[bgC,inkC,topC].forEach(function(c){c.width=cv.width;c.height=cv.height;});
+ var P=Math.min(W-10,H-10),px=(W-P)/2,py=(H-P)/2,G=P*.84,ox=px+(P-G)/2,oy=py+P*.1,cell=G/5;
+ L={P:P,px:px,py:py,G:G,ox:ox,oy:oy,cell:cell};
+ // lattice: interior points jitter, the border stays square with the map's edge
+ var R=rng(1962),pt=[];for(var i=0;i<6;i++){pt.push([]);for(var j=0;j<6;j++){var jx=(j>0&&j<5)?(R()-.5)*.3:0,jy=(i>0&&i<5)?(R()-.5)*.3:0;pt[i].push([ox+(j+jx)*cell,oy+(i+jy)*cell]);}}
+ L.pt=pt;var E={};
+ function edge(key,a,b,seed){if(E[key])return E[key];var R2=rng(seed%2147483646+1),o=[a],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,n=5;
+  for(var k=1;k<n;k++){var t=k/n,w=(R2()-.5)*cell*.09;o.push([a[0]+dx*t+nx*w,a[1]+dy*t+ny*w]);}o.push(b);E[key]=o;return o;}
+ L.poly=[];L.edges=[];for(var c=0;c<25;c++){var r0=c/5|0,c0=c%5,
+  top=edge("h"+r0+"_"+c0,pt[r0][c0],pt[r0][c0+1],hsh(1,r0,c0)),rgt=edge("v"+r0+"_"+(c0+1),pt[r0][c0+1],pt[r0+1][c0+1],hsh(2,r0,c0+1)),
+  bot=edge("h"+(r0+1)+"_"+c0,pt[r0+1][c0],pt[r0+1][c0+1],hsh(1,r0+1,c0)),lft=edge("v"+r0+"_"+c0,pt[r0][c0],pt[r0+1][c0],hsh(2,r0,c0));
+  // sides in clockwise order with the neighbour across each one
+  L.edges.push([{p:top,n:r0>0?c-5:-1},{p:rgt,n:c0<4?c+1:-1},{p:bot.slice().reverse(),n:r0<4?c+5:-1},{p:lft.slice().reverse(),n:c0>0?c-1:-1}]);
+  L.poly.push([].concat(top,rgt.slice(1),bot.slice().reverse().slice(1),lft.slice().reverse().slice(1)));}
+ // figure seats: 20 per precinct (1 figure = 5 voters), placed by bilinear interpolation inside the warped cell
+ L.fig=[];L.cen=[];var fs=cell*.135;L.fs=fs;
+ for(c=0;c<25;c++){r0=c/5|0;c0=c%5;var A=pt[r0][c0],B=pt[r0][c0+1],C=pt[r0+1][c0+1],Dd=pt[r0+1][c0];
+  var bil=function(u,v){return [A[0]*(1-u)*(1-v)+B[0]*u*(1-v)+C[0]*u*v+Dd[0]*(1-u)*v,A[1]*(1-u)*(1-v)+B[1]*u*(1-v)+C[1]*u*v+Dd[1]*(1-u)*v];};
+  L.cen.push(bil(.5,.55));var nb=D.GRID[c]/5,R3=rng(hsh(c,7,9)+1),cols=[],f=[];for(var q=0;q<20;q++)cols.push(q<nb?"B":"R");
+  // shuffle, but leave blue a slight lean to the left so the eye can count
+  for(q=19;q>0;q--){var z=R3()*(q+1)|0,tm=cols[q];cols[q]=cols[z];cols[z]=tm;}
+  for(var yy=0;yy<4;yy++)for(var xx=0;xx<5;xx++){var p=bil(.15+xx*.175+(R3()-.5)*.04,.36+yy*.175+(R3()-.5)*.04);f.push({x:p[0],y:p[1],p:cols[yy*5+xx],ph:R3()*6.28,c:c,st:0,g0:0});}
+  L.fig.push(f);L.lab=L.lab||[];L.lab[c]=bil(.5,.15);}
+ drawBG();drawTop();sprites();inkDirty=true;}
+// precinct of a point: test the true grid (inverse bilinear by search) so a sloppy edge never hits the wrong cell
+function cellAt(x,y){if(!L)return -1;var u=(x-L.ox)/L.cell,v=(y-L.oy)/L.cell;if(u<-.15||v<-.15||u>5.15||v>5.15)return -1;
+ // refine against the warped lattice: pick the cell whose centre is nearest among the 3x3 around the naive guess
+ var gc=Math.max(0,Math.min(4,u|0)),gr=Math.max(0,Math.min(4,v|0)),best=-1,bd=1e9;
+ for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){var r=gr+dr,c=gc+dc;if(r<0||r>4||c<0||c>4)continue;var k=r*5+c;if(inPoly(x,y,L.poly[k]))return k;
+  var d=Math.hypot(x-L.cen[k][0],y-L.cen[k][1]);if(d<bd){bd=d;best=k;}}return best;}
+function inPoly(x,y,p){var ins=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))ins=!ins;}return ins;}
+function path(g,p){g.beginPath();g.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);g.closePath();}
+function wob(g,pts,amp,seed){var R=rng(seed);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2+(R()-.5)*amp,my=(a[1]+b[1])/2+(R()-.5)*amp;g.quadraticCurveTo(mx,my,b[0],b[1]);}}
+// ---------- the paper: folds, stain, river, highway, rail, town, names, north arrow ----------
+function drawBG(){var g=bgC.getContext("2d"),P=L.P,x0=L.px,y0=L.py;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ // drafting table edge: wood strip glimpse beneath the paper
+ g.fillStyle="#0000002a";g.fillRect(x0+6,y0+8,P,P);
+ var pg=g.createLinearGradient(x0,y0,x0+P,y0+P);pg.addColorStop(0,"#f6eedc");pg.addColorStop(.5,"#f3ead7");pg.addColorStop(1,"#e9dcc0");
+ g.save();g.translate(x0+P/2,y0+P/2);g.rotate(-.006);g.translate(-x0-P/2,-y0-P/2);g.fillStyle=pg;g.fillRect(x0,y0,P,P);
+ // paper tooth
+ var R=rng(77);g.fillStyle="#8a6a3a";for(var i=0;i<900;i++){g.globalAlpha=R()*.06;g.fillRect(x0+R()*P,y0+R()*P,1,1);}g.globalAlpha=1;
+ // folds: a light crease beside a dark one, twice each way
+ [1/3,2/3].forEach(function(f){var fx=x0+P*f,fy=y0+P*f;g.fillStyle="#00000012";g.fillRect(fx,y0,1.2,P);g.fillRect(x0,fy,P,1.2);g.fillStyle="#ffffff55";g.fillRect(fx+1.2,y0,1,P);g.fillRect(x0,fy+1.2,P,1);});
+ // title cartouche
+ g.fillStyle=KEY;g.font="700 "+(P*.045|0)+"px "+'"Arial Narrow","Roboto Condensed",Impact,sans-serif';g.textAlign="left";g.textBaseline="alphabetic";
+ g.fillText("MERIDIAN COUNTY",x0+P*.08,y0+P*.065);g.font="italic "+(P*.024|0)+"px Georgia,serif";g.fillStyle="#5c4a30";
+ g.fillText("Precinct map · drawn 1962 · 25 precincts, 2,500 voters",x0+P*.08,y0+P*.088);
+ // map frame
+ g.strokeStyle=KEY;g.lineWidth=1.6;g.strokeRect(L.ox-3,L.oy-3,L.G+6,L.G+6);g.lineWidth=.6;g.strokeRect(L.ox-6,L.oy-6,L.G+12,L.G+12);
+ g.save();g.beginPath();g.rect(L.ox,L.oy,L.G,L.G);g.clip();
+ var c=L.cell,ox=L.ox,oy=L.oy;
+ // river: enters top, wanders south-east
+ var rv=[[ox+c*.7,oy-5],[ox+c*1.1,oy+c*.9],[ox+c*.8,oy+c*1.9],[ox+c*1.6,oy+c*2.6],[ox+c*2.4,oy+c*3.2],[ox+c*2.2,oy+c*4.1],[ox+c*3.3,oy+c*4.6],[ox+c*3.9,oy+c*5+5]];
+ g.lineCap="round";g.lineJoin="round";g.strokeStyle="#9fb7c4";g.lineWidth=c*.16;wob(g,rv,c*.3,5);g.stroke();g.strokeStyle="#c3d4da";g.lineWidth=c*.07;wob(g,rv,c*.3,5);g.stroke();
+ g.strokeStyle="#6f8f9f";g.lineWidth=.8;g.globalAlpha=.6;wob(g,rv,c*.3,5);g.stroke();g.globalAlpha=1;
+ // state highway 61: east-west
+ var hw=[[ox-5,oy+c*2.08],[ox+c*1.5,oy+c*1.98],[ox+c*3,oy+c*2.12],[ox+c*5+5,oy+c*1.96]];
+ g.strokeStyle="#7a4a2a";g.lineWidth=c*.085;wob(g,hw,c*.08,9);g.stroke();g.strokeStyle="#efe0c0";g.lineWidth=c*.045;wob(g,hw,c*.08,9);g.stroke();
+ // shield
+ g.fillStyle="#f3ead7";g.strokeStyle="#7a4a2a";g.lineWidth=1.2;var sx=ox+c*4.35,sy=oy+c*1.98;g.beginPath();g.moveTo(sx-c*.1,sy-c*.11);g.lineTo(sx+c*.1,sy-c*.11);g.lineTo(sx+c*.1,sy+c*.03);g.quadraticCurveTo(sx,sy+c*.13,sx-c*.1,sy+c*.03);g.closePath();g.fill();g.stroke();
+ g.fillStyle="#7a4a2a";g.font="700 "+(c*.1|0)+"px Georgia,serif";g.textAlign="center";g.fillText("61",sx,sy+c*.02);
+ // rail line with ties, south-west to north-east
+ var ra=[ox-5,oy+c*4.6],rb=[ox+c*5+5,oy+c*.9],dx=rb[0]-ra[0],dy=rb[1]-ra[1],ln=Math.hypot(dx,dy),nx=-dy/ln,ny=dx/ln;
+ g.strokeStyle="#3b3631";g.lineWidth=1.3;g.beginPath();g.moveTo(ra[0],ra[1]);g.lineTo(rb[0],rb[1]);g.stroke();
+ g.lineWidth=1;for(var t=0;t<ln;t+=c*.11){var px=ra[0]+dx*t/ln,py=ra[1]+dy*t/ln;g.beginPath();g.moveTo(px-nx*c*.05,py-ny*c*.05);g.lineTo(px+nx*c*.05,py+ny*c*.05);g.stroke();}
+ // town centre: little blocks around the courthouse square
+ var tc=L.cen[12],R4=rng(12);g.fillStyle="#d8c6a0";g.strokeStyle="#8a7350";g.lineWidth=.6;
+ for(var b=0;b<14;b++){var bx=tc[0]+(R4()-.5)*c*.8,by=tc[1]+(R4()-.5)*c*.7,bw=c*(.06+R4()*.06);g.fillRect(bx,by,bw,bw*.8);g.strokeRect(bx,by,bw,bw*.8);}
+ g.strokeRect(tc[0]-c*.08,tc[1]-c*.08,c*.16,c*.16);
+ // precinct lines: dotted survey ink
+ g.strokeStyle="#5a4a36";g.lineWidth=.9;g.setLineDash([2,3]);for(var k=0;k<25;k++){path(g,L.poly[k]);g.stroke();}g.setLineDash([]);
+ g.restore();
+ // north arrow and scale, bottom right/left
+ var nx2=x0+P*.91,ny2=y0+P*.06;g.fillStyle=KEY;g.beginPath();g.moveTo(nx2,ny2-P*.035);g.lineTo(nx2+P*.012,ny2+P*.012);g.lineTo(nx2,ny2+P*.002);g.closePath();g.fill();
+ g.strokeStyle=KEY;g.lineWidth=1;g.beginPath();g.moveTo(nx2,ny2-P*.035);g.lineTo(nx2-P*.012,ny2+P*.012);g.lineTo(nx2,ny2+P*.002);g.stroke();
+ g.font="700 "+(P*.024|0)+"px Georgia,serif";g.textAlign="center";g.fillText("N",nx2,ny2+P*.04);
+ g.font=(P*.022|0)+"px "+'ui-monospace,Menlo,monospace';g.textAlign="left";g.fillStyle="#4a3f30";
+ g.fillText("1 figure = 5 voters",x0+P*.08,y0+P*.975);
+ g.restore();}
+function drawTop(){var g=topC.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ // hand-lettered names
+ var fsz=Math.max(8,L.cell*.13);g.font="italic "+fsz+"px Georgia,serif";g.textAlign="center";g.textBaseline="middle";
+ for(var k=0;k<25;k++){var p=L.lab[k],R=rng(k+31);g.save();g.translate(p[0],p[1]);g.rotate((R()-.5)*.09);g.fillStyle="#f3ead7cc";var w=g.measureText(D.NAMES[k]).width;g.fillRect(-w/2-2,-fsz*.55,w+4,fsz*1.1);
+  g.fillStyle="#3a2e20";g.fillText(D.NAMES[k],0,0);g.restore();}
+ // coffee ring on top of everything, multiply-ish
+ var cx=L.px+L.P*.8,cy=L.py+L.P*.86,rr=L.P*.075;g.strokeStyle="#9a6a2a";g.globalAlpha=.18;g.lineWidth=rr*.12;g.beginPath();g.arc(cx,cy,rr,0,6.283);g.stroke();
+ g.globalAlpha=.08;g.lineWidth=rr*.5;g.beginPath();g.arc(cx+2,cy+1,rr*.8,.4,4.4);g.stroke();g.globalAlpha=.1;g.fillStyle="#9a6a2a";g.beginPath();g.arc(cx+rr*1.2,cy-rr*.6,rr*.12,0,6.3);g.fill();g.globalAlpha=1;}
+// ---------- figure sprites, cached once per size ----------
+var SP={};
+function sprites(){var f=L.fs,w=Math.ceil(f*1.1*DPR)+4,h=Math.ceil(f*1.5*DPR)+4;SP={w:w/DPR,h:h/DPR};
+ [["B",ULTRA],["R",VERM],["G",GREY]].forEach(function(cc){["n","up","fan"].forEach(function(v){
+  var c=document.createElement("canvas");c.width=w;c.height=h;var g=c.getContext("2d");g.scale(DPR,DPR);var cx=w/DPR/2,top=1.5,s=f;
+  function body(ox,oy){g.beginPath();g.arc(cx+ox,top+s*.26+oy,s*.24,0,6.283);g.moveTo(cx-s*.36+ox,top+s*1.35+oy);g.quadraticCurveTo(cx-s*.38+ox,top+s*.56+oy,cx+ox,top+s*.56+oy);g.quadraticCurveTo(cx+s*.38+ox,top+s*.56+oy,cx+s*.36+ox,top+s*1.35+oy);g.closePath();}
+  // off-register riso: colour plate nudged right and up from the key line
+  g.fillStyle=cc[1];body(.9,-.6);g.fill();g.strokeStyle=KEY;g.lineWidth=Math.max(.7,s*.07);body(0,0);g.stroke();
+  // eyes: two specks; "up" looks at the chairs
+  g.fillStyle=KEY;var ey=v==="up"?top+s*.17:top+s*.27;g.fillRect(cx-s*.11,ey,Math.max(1,s*.07),Math.max(1,s*.07));g.fillRect(cx+s*.05,ey,Math.max(1,s*.07),Math.max(1,s*.07));
+  SP[cc[0]+v]=c;});});}
+// ================= state =================
+var B=D.newBoard(),MN=1,inkDirty=true,res=null,fails=0,dec=[],waveT=0,winT=0,skids=[],guides=true;
+function decided(){dec=[];for(var d=0;d<5;d++){if(D.isClosed(B,d)){dec[d]=D.district(D.cellsOf(B,d));}else dec[d]=null;}
+ // grey the wasted figures of each decided district
+ for(var c=0;c<25;c++)L.fig[c].forEach(function(f){f.st=0;});
+ for(d=0;d<5;d++){var x=dec[d];if(!x||x.w==="T")continue;var W2=x.w,lose=W2==="B"?"R":"B",keep=Math.ceil(D.NEED/5),n=0;
+  x.cells.forEach(function(c){L.fig[c].forEach(function(f){if(f.p===lose)f.st=2;else{n++;f.st=n>keep?2:1;}});});var mx=-1;x.cells.forEach(function(c){var lv=W2==="B"?100-D.GRID[c]:D.GRID[c];if(lv>mx){mx=lv;x.cloud=c;}});}
+ chairs();}
+// ================= drawing loop =================
+function drawInk(){var g=inkC.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ for(var c=0;c<25;c++){var d=B.a[c];if(d<0)continue;var col=PEN[d];g.save();path(g,L.poly[c]);g.clip();g.globalAlpha=.16;g.fillStyle=col;g.fill();
+  // grease-pencil hatch
+  g.globalAlpha=.42;g.strokeStyle=col;g.lineCap="round";var R=rng(hsh(c,d,3)+1),bb=L.cell*1.6,cx=L.cen[c][0],cy=L.cen[c][1],sp=L.cell/8;
+  for(var t=-bb;t<bb;t+=sp){g.lineWidth=1.4+R()*1.6;g.beginPath();g.moveTo(cx+t-bb*.5+(R()-.5)*3,cy+bb*.86);g.lineTo(cx+t+bb*.5+(R()-.5)*3,cy-bb*.86);g.stroke();}
+  g.restore();}
+ // wobbly district outlines wherever a neighbour is another district or the edge
+ for(c=0;c<25;c++){d=B.a[c];if(d<0)continue;L.edges[c].forEach(function(e,si){if(e.n>=0&&B.a[e.n]===d)return;
+  g.strokeStyle=PEN[d];g.lineCap="round";g.globalAlpha=.95;g.lineWidth=Math.max(2.5,L.cell*.07);wob(g,inset(e.p,c,.06),2.5,hsh(c,si,5)+1);g.stroke();
+  g.globalAlpha=.5;g.lineWidth=1.2;wob(g,inset(e.p,c,.1),3,hsh(c,si,6)+1);g.stroke();});}
+ g.globalAlpha=1;inkDirty=false;}
+function inset(p,c,k){var cx=L.cen[c][0],cy=L.cen[c][1];return p.map(function(q){return [q[0]+(cx-q[0])*k,q[1]+(cy-q[1])*k];});}
+var bad=[];
+function frame(t){requestAnimationFrame(frame);if(!$("play").classList.contains("on")||!L)return;
+ if(inkDirty)drawInk();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ ctx.drawImage(bgC,0,0,W,H);ctx.drawImage(inkC,0,0,W,H);
+ // mission 1 guide: faint pencil columns
+ if(MN===1&&guides){ctx.save();ctx.setLineDash([4,6]);ctx.strokeStyle="#5a4a3688";ctx.lineWidth=1.2;for(var c=0;c<5;c++){if(B.a[c]>=0)continue;ctx.beginPath();for(var r=0;r<5;r++){var p=L.cen[r*5+c];r?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]-L.cell*.4);}ctx.stroke();}ctx.restore();}
+ // illegal outline: dashed
+ if(bad.length){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle="#a52412";ctx.lineWidth=2.5;bad.forEach(function(d){D.cellsOf(B,d).forEach(function(c){path(ctx,inset(L.poly[c],c,.12));ctx.stroke();});});ctx.restore();}
+ ctx.drawImage(topC,0,0,W,H);
+ // figures
+ var sw=SP.w,sh=SP.h,now=t/1000,wave=waveT?(t-waveT)/1000:9;
+ for(c=0;c<25;c++){var x=dec[B.a[c]],pk=false,cr=false;
+  if(x&&x.w!=="T"){var win=x.w==="B"?x.b:x.r,lose=x.w==="B"?x.r:x.b;pk=win>=400;cr=lose>=175&&x.cloud===c;}
+  L.fig[c].forEach(function(f,i){var k=f.p,v="n",bob=RM?0:Math.sin(now*2+f.ph)*.6;
+   if(f.st===2){var delay=(f.x-L.ox)/L.G*.9;if(wave>delay)k="G";v="up";bob=0;}
+   else if(f.st===1){v="up";if(pk&&i%2===0)v="fan";}
+   ctx.drawImage(SP[k+(v==="fan"?"n":v)],f.x-sw/2,f.y-sh*.8+bob,sw,sh);
+   if(v==="fan"&&!RM){var a=Math.sin(now*14+f.ph)*.6;ctx.save();ctx.translate(f.x+sw*.32,f.y-sh*.25);ctx.rotate(a);ctx.fillStyle="#f3ead7";ctx.strokeStyle=KEY;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,L.fs*.4,-2.2,-1);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
+  });
+  if(cr&&B.a[c]>=0){var cc=[L.cen[c][0]+L.cell*.22,L.cen[c][1]+L.cell*.02],R=L.cell;ctx.save();ctx.globalAlpha=.85;ctx.fillStyle="#7d7a74";ctx.beginPath();ctx.arc(cc[0]-R*.12,cc[1]-R*.2,R*.08,0,6.3);ctx.arc(cc[0],cc[1]-R*.24,R*.1,0,6.3);ctx.arc(cc[0]+R*.12,cc[1]-R*.2,R*.08,0,6.3);ctx.fill();
+   ctx.strokeStyle="#5a7f99";ctx.lineWidth=1;for(var q=0;q<5;q++){var rx=cc[0]-R*.16+q*R*.08,ry=cc[1]-R*.12+((now*30+q*7)%(R*.2));ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-1.5,ry+R*.05);ctx.stroke();}ctx.restore();}}
+ // pencil skid marks fade out
+ skids=skids.filter(function(s){var a=1-(t-s.t)/700;if(a<=0)return false;ctx.save();ctx.globalAlpha=a*.8;ctx.strokeStyle=PEN[s.d];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x,s.y);
+  for(var i=1;i<6;i++)ctx.lineTo(s.x+i*4,s.y+(i%2?-4:4));ctx.stroke();ctx.restore();return true;});
+}
+// ================= chairs and the cup =================
+var CHAIR='<svg viewBox="0 0 40 52"><g stroke="#2a1c10" stroke-width="1.4" stroke-linejoin="round"><path d="M9 4h22v20H9z" fill="#8a5a32"/><path d="M13 7v15M20 7v15M27 7v15" stroke="#5e3a1c"/><path d="M5 26h30l-2 6H7z" fill="SEAT"/><path d="M8 32v18M32 32v18M11 32l-2 18M29 32l2 18" fill="none"/></g><rect x="14" y="44" width="12" height="4" rx="1" fill="PEN"/></svg>';
+function chairs(){var h=$("chairs");var html='';for(var d=0;d<5;d++){var x=dec[d],seat=!x?"#b98c5a":x.w==="B"?ULTRA:x.w==="R"?VERM:"#999";
+  html+='<div class="chair" title="District '+(d+1)+'">'+CHAIR.replace("SEAT",seat).replace("PEN",PEN[d])+'</div>';}
+ var m=D.MISSIONS[MN];html='<div id="mtitle">Mission '+MN+' · '+m.title+'<i>'+(MN===1?"Trace five straight columns":MN===4?"Seats in proportion to votes":"Client wants "+m.want)+'</i></div>'+html+
+  '<button id="faxBtn" aria-label="Fax machine: tap for a hint"><svg viewBox="0 0 64 54"><rect x="6" y="18" width="52" height="30" rx="4" fill="#d9d1bd" stroke="#2a2622" stroke-width="2"/><rect x="14" y="6" width="36" height="16" fill="#fbf6ea" stroke="#2a2622" stroke-width="1.5"/><path d="M18 11h24M18 15h18" stroke="#888" stroke-width="1.5"/><rect x="12" y="26" width="22" height="8" fill="#5d7a5d" stroke="#2a2622"/><circle cx="44" cy="30" r="2.5" fill="#2a2622"/><circle cx="51" cy="30" r="2.5" fill="#2a2622"/><circle cx="44" cy="38" r="2.5" fill="#2a2622"/><circle cx="51" cy="38" r="2.5" fill="#a52412"/></svg></button>';
+ h.innerHTML=html;$("faxBtn").onclick=hint;}
+function cup(){var h='';for(var d=0;d<5;d++){var n=D.size(B,d);h+='<button class="pen'+(B.pen===d?" on":"")+'" data-d="'+d+'" aria-label="'+PENN[d]+' pencil, district '+(d+1)+'"><svg viewBox="0 0 24 70"><path d="M7 70V16l5-14 5 14v54z" fill="'+PEN[d]+'" stroke="#2a1c10" stroke-width="1.2"/><path d="M9 10l3-8 3 8z" fill="#2a2622"/><path d="M7 16h10" stroke="#f3ead7" stroke-width="2"/></svg><i>'+n+'/5</i></button>';}
+ $("cup").innerHTML=h;Array.prototype.forEach.call($("cup").children,function(b){b.onclick=function(){B.pen=+b.dataset.d;SFX.tap();cup();};});
+ $("bUndo").disabled=!B.undo.length;}
+function refresh(){inkDirty=true;decided();cup();bad=[];}
+// ================= input: drag to paint =================
+var drag=null,holdT=null;
+function pos(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener("pointerdown",function(e){if(faxOpen()){closeFax();}var p=pos(e),c=cellAt(p[0],p[1]);if(c<0)return;try{cv.setPointerCapture(e.pointerId);}catch(_){}
+ ac();drag={id:e.pointerId,x:p[0],y:p[1],sx:p[0],sy:p[1],c:c,moved:false};
+ var painted=B.a[c]>=0;holdT=setTimeout(function(){if(drag&&!drag.moved&&painted&&B.a[c]>=0){D.strokeEnd(B);D.erase(B,c);drag=null;SFX.skid();toast("Erased "+D.NAMES[c]+".");refresh();}},480);
+ var r=D.strokeStart(B,c);feedback(r,c,p);});
+cv.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var p=pos(e);
+ if(Math.hypot(p[0]-drag.sx,p[1]-drag.sy)>8){drag.moved=true;clearTimeout(holdT);}
+ // walk the finger's path in small steps so a fast stroke never jumps a precinct
+ var dx=p[0]-drag.x,dy=p[1]-drag.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(L.cell/5)));
+ for(var i=1;i<=n;i++){var x=drag.x+dx*i/n,y=drag.y+dy*i/n,c=cellAt(x,y);if(c<0||c===drag.c)continue;
+  var lr=drag.c/5|0,lc=drag.c%5,r=c/5|0,cc=c%5,prefs=null;
+  if(Math.abs(lr-r)===1&&Math.abs(lc-cc)===1){// diagonal: the in-between cell the finger leaned toward goes first
+   var h=lr*5+cc,v=r*5+lc,ch=L.cen[h],cvv=L.cen[v];prefs=Math.hypot(x-ch[0],y-ch[1])<Math.hypot(x-cvv[0],y-cvv[1])?[h,v]:[v,h];}
+  var res2=D.strokeMove(B,c,prefs);feedback(res2,c,[x,y]);if(res2!=="skid"&&res2!=="jump")drag.c=c;else{drag.c=c;}}
+ drag.x=p[0];drag.y=p[1];});
+function up(e){clearTimeout(holdT);if(!drag)return;drag=null;var ev=D.strokeEnd(B);if(ev.closed>=0){SFX.close();}refresh();}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+var skidTold=0;
+function feedback(r,c,p){if(r==="paint"){SFX.scratch();inkDirty=true;cup();if(MN===1)guides=true;}
+ else if(r==="skid"){SFX.skid();skids.push({x:p[0],y:p[1],d:B.pen,t:performance.now()});if(navigator.vibrate)try{navigator.vibrate(12);}catch(_){}
+  if(!skidTold++)toast(D.size(B,B.pen)>=5?"That district has its five. Lift and the next pencil comes up.":"The pencil skids: a district only grows into precincts touching it.");}
+ else if(r==="pick"){cup();}}
+// keys
+document.addEventListener("keydown",function(e){if(!$("play").classList.contains("on"))return;
+ if(e.key>="1"&&e.key<="5"){B.pen=+e.key-1;cup();}
+ else if((e.ctrlKey||e.metaKey)&&(e.key==="z"||e.key==="Z")){e.preventDefault();doUndo();}
+ else if(e.key==="Enter")doScore();else if(e.key==="Escape"){if(faxOpen())closeFax();else go("title");}});
+function doUndo(){if(D.undo(B)){SFX.tap();refresh();}}
+$("bUndo").onclick=doUndo;$("bClear").onclick=function(){if(D.clear(B)){SFX.skid();refresh();}};
+$("bMenu").onclick=function(){go("title");};$("bScore").onclick=doScore;
+// ================= the fax =================
+var HEAD={clerk:'<div class="lh clerk"><span class="mk">MC</span>Meridian County · Office of the Clerk</div>',
+ red:'<div class="lh red"><span class="mk">R</span>Red Party of Meridian County · Map Committee</div>',
+ blue:'<div class="lh blue"><span class="mk">B</span>Blue Party of Meridian County · Map Committee</div>',
+ ref:'<div class="lh ref"><span class="mk">&#9878;</span>Office of the Independent Referee</div>'};
+// the two clients send exactly the same words; only the letterhead and the order slip differ
+var CLIENT="Dear Mapmaker,\nThe people of Meridian County deserve a fair map.\nBy fair, we mean one where we win.\nYou will find the voters very cooperative.\n— The Committee";
+var BRIEF={1:"Mapmaker,\nThe old map wore out. Before the parties start calling, warm up on the plainest map there is: five straight columns, top to bottom.\nDrag the pencil down a column. A district is five precincts that touch along an edge. Lift to finish; the next pencil comes up. Then SCORE.\n— The Clerk",
+ 2:CLIENT,3:CLIENT,
+ 4:"Mapmaker,\nOne rule for this one: the seats should match the votes as closely as five seats allow.\nBlue has 58% of the votes, so that is BLUE 3, RED 2. Draw any legal map that gets there. I will check.\n— The Referee"};
+var NAG=["We discussed {W} seats. You drew us {G}.","Is the pencil broken?","{W}. Seats. We are paying by the hour.","A tip from the Committee: our voters should count where they live, and theirs should count somewhere else.","Our lawyer is reading this fax."];
+var faxN=0;
+function fax(kind,body,opts){opts=opts||{};var f=$("fax"),m=D.MISSIONS[MN];faxN++;
+ var slip=opts.slip?'<div style="margin-top:8px;border:2px solid currentColor;display:inline-block;padding:3px 8px;font-weight:700">'+opts.slip+'</div>':'';
+ f.innerHTML='<div class="fp">'+HEAD[kind]+'<div class="msg"></div>'+slip+(opts.extra||'')+'<div class="ft"><span>PAGE 1 OF 1 · '+(opts.ft||"tap the fax machine for a hint")+'</span><span>#'+(400+faxN)+'</span></div>'+(opts.btns?'<div class="row">'+opts.btns+'</div>':'<div class="row"><button class="tag" data-a="close">Got it</button></div>')+'</div><div class="curl"></div>';
+ f.querySelector(".msg").textContent=body;
+ f.className="on"+(opts.long?" long":"");SFX.fax();var fb=$("faxBtn");if(fb){fb.classList.remove("ring");void fb.offsetWidth;fb.classList.add("ring");}
+ Array.prototype.forEach.call(f.querySelectorAll("[data-a]"),function(b){b.onclick=function(ev){ev.stopPropagation();act(b.dataset.a);};});}
+function faxOpen(){return $("fax").classList.contains("on");}
+function closeFax(){$("fax").className="";}
+function act(a){if(a==="close")closeFax();else if(a==="again"){start(MN);}else if(a==="next"){if(MN<4)start(MN+1);else{closeFax();go("compare");}}
+ else if(a==="compare"){closeFax();go("compare");}}
+function hint(){if(faxOpen()){closeFax();return;}var n=D.remaining(B,MN),m=D.MISSIONS[MN];
+ var msg=n?"From the map as it stands, "+fmt(n)+" of the "+fmt(D.TOTAL)+" legal maps still do the job.":"From the map as it stands, none of the "+fmt(D.TOTAL)+" legal maps do the job. Erase something.";
+ fax(m.client,msg,{ft:"＝ counted by this file's solver"});}
+// ================= stamps and scoring =================
+function stamp(txt,cls,x,y){var s=document.createElement("div");s.className="stamp "+cls;s.textContent=txt;s.style.left=x+"px";s.style.top=y+"px";$("board").appendChild(s);SFX.stamp();
+ setTimeout(function(){s.style.transition="opacity .6s";s.style.opacity="0";setTimeout(function(){s.remove();},700);},1500);}
+function doScore(){closeFax();var s=D.score(B),m=D.MISSIONS[MN];
+ if(!s.ok){SFX.no();if(s.why==="empty"){stamp("UNFINISHED","bad",W/2,H/2);toast(s.empty+" precinct"+(s.empty>1?"s":"")+" still undrawn. Every precinct needs a district.");return;}
+  bad=s.bad;var cs=D.cellsOf(B,s.bad[0]),cx=0,cy=0;cs.forEach(function(c){cx+=L.cen[c][0];cy+=L.cen[c][1];});cs.length&&stamp("NOT CONTIGUOUS","bad",cx/cs.length,cy/cs.length);
+  toast("A district must be five precincts joined edge to edge.");return;}
+ stamp("LEGAL","legal",W/2,L.oy+L.G*.5);res=s;
+ var ok=m.goal(s,B.a),entry={m:MN,a:B.a.slice(),b:s.b,r:s.r,ok:ok,t:Date.now()};S.gallery.push(entry);if(S.gallery.length>40)S.gallery.shift();
+ var got="BLUE "+s.b+" · RED "+s.r;
+ setTimeout(function(){
+  if(ok){S.won[MN]=B.a.slice();var st=B.strokes;if(!S.best[MN]||st<S.best[MN])S.best[MN]=st;if(st<=5)S.seal[MN]=1;save();
+   waveT=performance.now();SFX.win();var line,cnt=m.count;
+   if(MN===1)line="That's roughly what the votes say.\nThe columns give "+got+" from a county that is 58% Blue.";
+   else if(MN===4)line="Seats match votes, as near as five chairs allow: "+got+".\nYou found one of the "+fmt(cnt)+" maps, out of "+fmt(D.TOTAL)+" legal ones, that do this.";
+   else line="The voters have spoken. Thank you for helping them.\nYou found one of the "+fmt(cnt)+" maps, out of "+fmt(D.TOTAL)+" legal ones, that do this.";
+   var seal=st<=5?'<p class="small" style="margin:8px 0 0">&#9679; Gold seal: five strokes, the fewest possible.</p>':'<p class="small" style="margin:8px 0 0">'+st+' strokes. A gold seal takes five, one per district.</p>';
+   fax(m.client,line,{long:true,slip:got,extra:seal,ft:"＝ "+fmt(cnt)+" of "+fmt(D.TOTAL)+", counted on load",btns:'<button class="tag dark" data-a="next">'+(MN<4?"Next mission":"Compare your maps")+'</button><button class="tag" data-a="again">Draw it again</button>'});
+   fails=0;
+  }else{save();fails++;var line2;
+   if(MN===1)line2=D.isColumns(B.a)?"":"A legal map, but not columns. Five straight lines, top to bottom, please.\nYour map gives "+got+".";
+   else if(MN===4){stamp("TRY AGAIN — SEATS ≠ VOTES.","ref",W/2,L.oy+L.G*.72);line2="Your map gives "+got+". Blue has 58% of the votes; that is three seats of five, not "+s.b+".";}
+   else line2=NAG[Math.min(fails-1,NAG.length-1)].replace("{W}",m.seatsWord).replace("{G}",(MN===2?s.r:s.b)+"");
+   setTimeout(function(){fax(m.client,line2,{slip:got});},MN===4?700:0);}
+ },650);}
+// ================= screens =================
+function go(id){closeFax();["title","compare","debrief"].forEach(function(s){$(s).classList.toggle("on",s===id);});$("play").classList.toggle("on",id==="play");
+ if(id==="compare")buildCompare();if(id==="debrief")buildDebrief();if(id==="title")menu();if(id==="play")setTimeout(function(){layout();refresh();},0);window.scrollTo(0,0);}
+function start(n){MN=n;B=D.newBoard();fails=0;waveT=0;guides=true;res=null;go("play");setTimeout(function(){
+ var m=D.MISSIONS[n];fax(m.client,BRIEF[n],{slip:n===2?"ORDER: THREE SEATS OF FIVE FOR RED":n===3?"ORDER: FIVE SEATS OF FIVE FOR BLUE":n===4?"RULE: BLUE "+D.PROP+" · RED "+(5-D.PROP):null});},250);}
+function menu(){var h='';for(var n=1;n<=4;n++){var m=D.MISSIONS[n],unl=n===1||S.won[n-1]||S.won[n];
+  h+='<button class="mi" data-n="'+n+'"'+(unl?'':' disabled')+'><div><b>'+n+'. '+m.title+'</b><span>'+(S.won[n]?"Done · best "+S.best[n]+" strokes":unl?"Open":"Locked")+'</span></div><i class="gs'+(S.seal[n]?" on":"")+'" title="Gold seal"></i></button>';}
+ h+='<button class="mi" data-n="5"'+(S.won[4]?'':' disabled')+'><div><b>5. Compare</b><span>Your maps side by side</span></div></button>';
+ $("mlist").innerHTML=h;Array.prototype.forEach.call($("mlist").children,function(b){b.onclick=function(){var n=+b.dataset.n;if(n===5)go("compare");else start(n);};});
+ $("bSound").textContent="Sound: "+(S.sound?"on":"off");}
+$("bStart").onclick=function(){ac();var n=1;while(n<4&&S.won[n])n++;start(n);};
+$("bPick").onclick=function(){var l=$("mlist");l.style.display=l.style.display==="none"?"flex":"none";};
+$("bComp").onclick=function(){go("compare");};
+$("bSound").onclick=function(){S.sound=S.sound?0:1;save();menu();if(S.sound)SFX.tap();};
+// ---------- the compare table: built from the player's own drawings ----------
+function mini(a,w){var c=document.createElement("canvas"),s=w*2;c.width=s;c.height=s+28;var g=c.getContext("2d"),cl=s/5;
+ var sc=D.score({a:a});g.fillStyle="#f3ead7";g.fillRect(0,0,s,s+28);
+ if(sc.ok)sc.D.forEach(function(x,i){var cx=10+i*(s-20)/5;g.fillStyle=x.w==="B"?ULTRA:x.w==="R"?VERM:"#999";g.fillRect(cx+4,4,(s-20)/5-8,14);g.fillRect(cx+6,18,3,8);g.fillRect(cx+(s-20)/5-9,18,3,8);});
+ for(var k=0;k<25;k++){var d=a[k],x=(k%5)*cl,y=28+(k/5|0)*cl;g.fillStyle=d>=0?PEN[d]+"55":"#ddd";g.fillRect(x,y,cl,cl);
+  g.fillStyle=ULTRA;var nb=D.GRID[k]/5;for(var q=0;q<20;q++){g.fillStyle=q<nb?ULTRA:VERM;g.fillRect(x+cl*.12+(q%5)*cl*.16,y+cl*.15+(q/5|0)*cl*.18,cl*.1,cl*.12);}}
+ g.strokeStyle=KEY;g.lineWidth=4;for(k=0;k<25;k++){x=(k%5)*cl;y=28+(k/5|0)*cl;
+  if(k%5<4&&a[k]!==a[k+1]){g.beginPath();g.moveTo(x+cl,y);g.lineTo(x+cl,y+cl);g.stroke();}if(k<20&&a[k]!==a[k+5]){g.beginPath();g.moveTo(x,y+cl);g.lineTo(x+cl,y+cl);g.stroke();}}
+ g.strokeRect(0,28,s,s);return c;}
+function pct(x){return (x>0?"+":"")+(Math.round(x*1000)/10).toFixed(1)+"%";}
+function buildCompare(){var vs=D.BLUE/2500,rows=[],h='<div class="sheet"><h2>The table</h2><p>Every map below was drawn by you, on the same county, with the same <span class="n">2,500<sup>○</sup></span> voters. Only the lines moved.</p><div class="maps" id="maps"></div>';
+ var names={1:"The Columns",2:"For RED",3:"For BLUE",4:"Proportional"},list=[];
+ for(var n=1;n<=4;n++)if(S.won[n])list.push({n:n,a:S.won[n],t:names[n]});
+ if(!list.length)h+='<p class="small">No winning maps yet. Draw some first; this table is built from your own maps.</p>';
+ h+='<table class="t"><tr><th>Map</th><th>Seats B·R</th><th>Blue seat share − vote share</th><th>Wasted B·R</th><th>Gap</th></tr>';
+ list.forEach(function(l){var s=D.score({a:l.a});h+='<tr><td>'+l.t+'</td><td>'+s.b+'·'+s.r+'</td><td>'+pct(s.b/5-vs)+'</td><td>'+s.wb+'·'+s.wr+'</td><td>'+pct(s.eg)+'</td></tr>';});
+ h+='</table><p class="small">Vote share: Blue <span class="n">'+(vs*100).toFixed(1)+'%<sup>＝</sup></span>. Wasted votes: every losing vote, plus winning votes beyond the <span class="n">251<sup>＝</sup></span> needed. Gap: Blue wasted minus Red wasted, over all votes (the efficiency gap; Stephanopoulos &amp; McGhee, 2015 ◆).</p>';
+ var gal=S.gallery.slice().reverse();h+='<h3>Drawer: every map you scored ('+gal.length+')</h3><div class="maps" id="gal"></div>';
+ h+='<div class="row"><button class="tag dark" id="toDeb">Read the debrief</button><button class="tag" id="cBack">Map room</button></div>'+KEYL+'</div>';
+ $("compare").innerHTML=h;
+ list.forEach(function(l){var s=D.score({a:l.a}),d=document.createElement("div");d.className="mapc";d.appendChild(mini(l.a,110));d.insertAdjacentHTML("beforeend","<b>"+l.t+"</b>BLUE "+s.b+" · RED "+s.r);$("maps").appendChild(d);});
+ gal.slice(0,24).forEach(function(e){var d=document.createElement("div");d.className="mapc";d.appendChild(mini(e.a,80));d.insertAdjacentHTML("beforeend","M"+e.m+(e.ok?" ✓":"")+" · B"+e.b+" R"+e.r);$("gal").appendChild(d);});
+ $("toDeb").onclick=function(){go("debrief");};$("cBack").onclick=function(){go("title");};}
+var KEYL='<div class="lblkey">Labels: ◆ sourced (checked against the cited record) · ◇ assumed · ＝ calculated in this file · ○ fictional.</div>';
+function N(v,l){return '<span class="n">'+v+'<sup>'+l+'</sup></span>';}
+function buildDebrief(){var C=D.COUNT,T=D.TOTAL,red3=C[2]+C[1]+C[0];
+ var h='<div class="sheet"><h2>Debrief</h2><p class="small">Four short parts. The labels say how each number is known.</p>'+
+ '<h3>Part 1 · Assumptions</h3><ul><li>Meridian County, its precincts and both parties are invented '+N("○","")+'. Each precinct holds exactly '+N("100","◇")+' voters and every voter votes.</li><li>Blue: '+N(fmt(D.BLUE),"○")+' votes. Red: '+N(fmt(D.RED),"○")+'. Each figure stands for '+N("5","◇")+' voters.</li><li>A district is '+N("5","◇")+' precincts joined edge to edge. It is won with '+N("251","＝")+' of its 500 votes.</li><li>Real districts follow population, counties, the Voting Rights Act and much else. This county has none of that. It isolates one thing: where the lines go.</li></ul>'+
+ '<h3>Part 2 · Documented evidence</h3><ul><li>◆ <i>Rucho v. Common Cause</i>, 588 U.S. ___ (2019), No. 18-422, decided June 27, 2019, 5–4: the Supreme Court held that claims of partisan gerrymandering are political questions that federal courts cannot decide.</li><li>◆ Nicholas O. Stephanopoulos &amp; Eric M. McGhee, "Partisan Gerrymandering and the Efficiency Gap," <i>University of Chicago Law Review</i> 82, no. 2 (2015). It proposed the wasted-vote measure used in the compare table.</li></ul><p class="small">Only these two items are cited, and both were checked against the published record before release.</p>'+
+ '<h3>Part 3 · What this county allows</h3><ul><li>Legal maps: '+N(fmt(T),"＝")+', counted by this file in '+D.SOLVE_MS+' ms when it loaded.</li><li>RED (the minority) wins 3 seats on '+N(fmt(D.MISSIONS[2].count),"＝")+' of them, and 4 or more on '+N(fmt(C[1]+C[0]),"＝")+'.</li><li>BLUE wins all 5 on '+N(fmt(C[5]),"＝")+'. BLUE 4 on '+N(fmt(C[4]),"＝")+'. BLUE 3 (the proportional split) on '+N(fmt(C[3]),"＝")+'.</li><li>Same votes, every time. The spread from 0 to 3 Red seats comes only from the lines.</li></ul>'+
+ '<h3>Part 4 · The author\'s conclusion</h3><p>In Meridian County the person holding the pencil decides more about the result than any one voter does. You may or may not have found a proportional map; either way, "proportional" was one rule among several the referee could have chosen, and someone had to choose it. Since 2019 federal courts do not choose it. That leaves the choice where you just were: with whoever draws, and whoever watches them draw.</p>'+
+ '<h3>About this game</h3><div class="ph"><p>This game\'s art, code and words were made with an AI (Claude, by Anthropic) under human direction, and checked by a person before it shipped.</p><p class="small">○ Draft reveal wording: Corey\'s shared wording for all twelve titles replaces this paragraph when it is written.</p></div>'+
+ '<p class="credit"><b>The Stoic Opposition</b> · Systems You Can Play · Produced and Directed by Corey Spangler · Coded by Claude Duet<br><a href="https://thestoicopposition.com">thestoicopposition.com</a></p>'+
+ '<div class="row"><button class="tag dark" id="dBack">Map room</button><button class="tag" id="dComp">The table</button></div>'+KEYL+'</div>';
+ $("debrief").innerHTML=h;$("dBack").onclick=function(){go("title");};$("dComp").onclick=function(){go("compare");};}
+// ---------- Android back / sim hooks ----------
+window.PP={onBack:function(){if(faxOpen()){closeFax();return true;}if($("play").classList.contains("on")||$("compare").classList.contains("on")||$("debrief").classList.contains("on")){go("title");return true;}return "exit";},
+ D:D,board:function(){return B;},start:start,score:doScore,mission:function(){return MN;},cellAt:cellAt,layout:function(){return L;},go:go};
+window.addEventListener("resize",function(){if($("play").classList.contains("on")){layout();refresh();}});
+menu();requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>

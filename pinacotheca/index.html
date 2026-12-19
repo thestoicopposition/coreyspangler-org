@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!-- VESPER · the evening watch -->
+<html lang="en" data-theme="gallery-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinacotheca — the gallery of marks</title>
+<meta name="description" content="Every logo and mark Corey Spangler has had AI render from his ideas — each one hung with an open frame beside it, waiting for the human version.">
+<style>
+  :root{
+    --wall:#f4f1ea; --card:#fbf9f4; --ink:#26241f; --muted:#6f6a5e;
+    --line:#ddd6c7; --frame:#3a372f; --accent:#7a6a4f; --pop-bg:#26241f; --pop-ink:#f2ede3;
+    --empty-dash:#b3ab97;
+  }
+  html[data-theme="gallery-dark"]{ --wall:#1b1a17; --card:#23221e; --ink:#ece7da; --muted:#a39c8b; --line:#3b382f; --frame:#d8d2c2; --accent:#c2b28c; --pop-bg:#f2ede3; --pop-ink:#26241f; --empty-dash:#5a5546; }
+  html[data-theme="parchment"]{ --wall:#ede3cb; --card:#f7efdb; --ink:#33301f; --muted:#7c7257; --line:#d5c69e; --frame:#4a4230; --accent:#8a6d3b; --empty-dash:#bfb083; }
+  html[data-theme="slate"]{ --wall:#e8eaec; --card:#f5f6f7; --ink:#23272b; --muted:#68707a; --line:#ccd1d6; --frame:#39424c; --accent:#54687c; --empty-dash:#a9b3bc; }
+  html[data-theme="print-room"]{ --wall:#ffffff; --card:#ffffff; --ink:#111111; --muted:#5c5c5c; --line:#d9d9d9; --frame:#111111; --accent:#111111; --pop-bg:#111111; --pop-ink:#ffffff; --empty-dash:#bcbcbc; }
+  html[data-theme="night-gallery"]{ --wall:#101216; --card:#17191d; --ink:#e6e3da; --muted:#969da8; --line:#2b2f36; --frame:#cfd4dc; --accent:#b9c2cf; --pop-bg:#e6e3da; --pop-ink:#17191d; --empty-dash:#454b55; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--wall);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.65;
+    transition:background .3s,color .3s}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 90px}
+
+  header.masthead{padding:64px 0 8px;text-align:center}
+  .masthead .over{letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+  h1{font-size:54px;font-weight:normal;letter-spacing:.14em;margin:10px 0 4px;text-transform:uppercase}
+  .masthead .sub{font-style:italic;color:var(--muted);font-size:18px;margin:0}
+  .themebar{display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0 0;font-size:13px;color:var(--muted)}
+  .themebar select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+  hr.rule{border:none;border-top:1px solid var(--line);margin:44px auto;max-width:720px}
+
+  section.explainer{max-width:720px;margin:0 auto}
+  section.explainer h2{font-weight:normal;font-size:28px;margin:0 0 14px}
+  section.explainer p{margin:0 0 14px;font-size:17px}
+  section.explainer strong.lede{font-size:19px}
+  .howto{max-width:720px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);
+    border-radius:6px;padding:24px 28px}
+  .howto h3{margin:0 0 10px;font-weight:normal;font-size:20px}
+  .howto ul{margin:0 0 12px;padding-left:20px}
+  .howto li{margin-bottom:7px}
+  .howto p{margin:0 0 10px}
+  .door{display:inline-block;margin-top:8px;padding:10px 22px;border:1px solid var(--frame);
+    border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+  .door:hover{background:var(--frame);color:var(--wall)}
+
+  h2.wallhead{text-align:center;font-weight:normal;font-size:30px;letter-spacing:.06em;margin:70px 0 6px}
+  p.wallnote{text-align:center;color:var(--muted);font-style:italic;margin:0 0 10px}
+
+  .family{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;
+    max-width:960px;margin:38px auto 0}
+  @media (max-width:760px){.family{grid-template-columns:1fr}}
+  .wall-card{background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:34px 30px 26px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+  .wall-card figure{margin:0 0 20px}
+  .wall-card img{max-width:100%;height:auto;max-height:340px;object-fit:contain;
+    border:10px solid var(--frame);border-radius:2px;background:#fff}
+  .wall-card img.noframe{border:none;background:transparent}
+  .wall-card h3{font-weight:normal;font-size:23px;margin:0 0 2px}
+  .wall-card .project{letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--accent);margin:0 0 10px}
+  .wall-card .line{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+  .wall-card .credit{font-size:13px;font-style:italic;color:var(--muted);margin:14px 0 0}
+  .meaning{margin:18px auto 4px;max-width:400px;border-top:1px solid var(--line);
+    padding-top:14px;text-align:left}
+  .meaning h4{margin:0 0 6px;font-weight:normal;font-size:12px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--accent);text-align:center}
+  .meaning p{font-size:14.5px;color:var(--ink);margin:0 0 8px}
+  .meaning p:last-child{margin-bottom:0}
+  .meaning .glyphs{color:var(--muted);font-size:13.5px}
+  .artist-links{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .artist-links a{margin:0 6px}
+  .wall-card .second{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+  .wall-card .second img{max-height:220px}
+
+  .empty-frame{border:2px dashed var(--empty-dash);border-radius:4px;background:transparent;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:34px 30px;min-height:100%}
+  .empty-frame .frame-space{width:150px;height:150px;border:6px solid var(--frame);opacity:.28;
+    border-radius:2px;margin-bottom:22px}
+  .empty-frame h3{font-weight:normal;font-size:21px;margin:0 0 8px}
+  .empty-frame p{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:300px}
+  .empty-frame a{color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+  .empty-frame a:hover{color:var(--accent)}
+
+  /* the art-note: the standing disclaimer, one tiny link + pop-out (wording from
+     ~/workspace/publishing/community-art/art-note-snippet.html) */
+  .art-note{position:relative;display:inline-block;font-size:12px;line-height:1.45;text-align:left}
+  .art-note a{color:inherit;opacity:.55;text-decoration:underline dotted;text-underline-offset:2px}
+  .art-note .pop{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:160%;z-index:50;
+    width:280px;max-width:82vw;padding:11px 13px;border-radius:10px;background:var(--pop-bg);color:var(--pop-ink);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12.5px}
+  .art-note:hover .pop,.art-note:focus-within .pop{display:block}
+
+  footer{max-width:720px;margin:80px auto 0;text-align:center;color:var(--muted);font-size:14.5px}
+  footer .sig{font-style:italic}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="over">Corey Spangler · Cabot, Arkansas</p>
+  <h1>Pinacotheca</h1>
+  <p class="sub">a picture gallery — and an honest ledger: everything I have had AI make, and why, kept in one place where anyone can see it</p>
+  <div class="themebar">
+    <label for="theme">Wall:</label>
+    <select id="theme" aria-label="Gallery theme">
+      <option value="gallery-light">Gallery Light</option>
+      <option value="gallery-dark">Gallery Dark</option>
+      <option value="parchment">Parchment</option>
+      <option value="slate">Slate</option>
+      <option value="print-room">Print Room</option>
+      <option value="night-gallery">Night Gallery</option>
+    </select>
+  </div>
+</header>
+
+<hr class="rule">
+
+<section class="explainer">
+  <h2>What this page is — and isn't</h2>
+  <p>This is not a showcase. It's an accountability record. Everything below that I had
+  AI make is listed here, in one place, with what it means and why I made it that way —
+  because if I'm going to put machine-made art on public work, the least I owe anyone is
+  a plain account of all of it. My pieces are the part I'm accounting for. They are not
+  the attraction.</p>
+  <p>The living part of this page is the people: the human versions that hang beside my
+  originals, the original work in the showcase wing, and the artists themselves. That's
+  what this gallery is for.</p>
+  <p><strong class="lede">This art was made by AI. Yours is better.</strong></p>
+  <p>I know human-made art is better than AI art. But this needed to exist, and it needed
+  to exist now, so I built it with the tools I had.</p>
+  <p>And to be plain about how: nobody was paid to make this art, and no artist lost a job
+  or a commission because of it. I didn't hire an "AI artist." I just told my Muse,
+  "I want this to exist — throw something together," and it did. The seat for a human
+  artist was never filled and then taken away. It was empty — and I'd rather fill it with
+  a person. Elevating human artists is the point of this page.</p>
+  <p>The ideas are mine. What the AI made is my idea, rendered by a machine from my words.
+  If you're an artist — or just somebody who draws — you can render the same idea with
+  your hands: your <em>interpolation</em> of it. That's why every piece here hangs as a
+  family: my original on one side, and beside it an open frame for the human versions of
+  the same idea. Good submissions hang beside the original and go into rotation alongside
+  what's already there, and you'll be credited and included in the project.</p>
+  <p>That's a starting point, not a destination. Human-made art is better: it has a person
+  in it. So this gallery keeps an open seat for it — one beside every piece.</p>
+
+  <div class="howto">
+    <h3>How it works</h3>
+    <ul>
+      <li>Pick any piece below and make your version of it — a logo, an icon, an
+      illustration, whatever the idea asks of you.</li>
+      <li>Submissions that work are hung beside the original and added to the
+      <strong>rotation</strong>: the art cycles, so yours appears alongside the originals,
+      in front of real users. And plainly: if your version strikes me, I will rotate it
+      in and use it for my actual branding — on the real sites and channels, not just
+      on this page.</li>
+      <li>You're credited by name wherever your piece runs, and listed as a contributor
+      to the project. Your card here carries <strong>your own links</strong> — your
+      DeviantArt, your gallery, your Linktree, whatever you give us — so the gallery
+      points attention at you, not at me.</li>
+      <li>Every original below carries a <strong>meaning note</strong>: what the piece
+      stands for and why it was made. That's your brief — an interpolation should carry
+      the same artistic meaning, rendered your way, not replace the meaning with
+      something else.</li>
+      <li>The projects here are free and open (AGPLv3, like everything we ship). By
+      submitting, you agree your art can be used in the project under that license, with
+      your credit attached. Your art stays yours — you're sharing it, not signing it
+      away. Contributions are gifts to a free project; nothing here is bought or sold.</li>
+    </ul>
+    <p><strong>What to send:</strong> any common image format. For logos, a clean version
+    on a transparent or solid background travels best. Include a name (or handle) for your
+    credit line, exactly as you want it shown — and say which piece it's a version of.</p>
+    <a class="door" href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20a%20human%20version">Submit a piece — feedback@autviam.net</a>
+    <p style="margin-top:14px">Thank you. Seriously — the point of all of this is people
+    building things together. A drawing from a person beats a render from a model every
+    time, and we're glad to make room for it.</p>
+    <p class="sig" style="font-style:italic">— Corey Spangler</p>
+  </div>
+</section>
+
+<h2 class="wallhead">The Ledger</h2>
+<p class="wallnote">Everything I have had AI make — all of it, in one place. Each piece hangs with its meaning,
+and with an open frame beside it for the human version. Where no human version exists yet, the frame is empty — on purpose.</p>
+
+<!-- ============ FAMILY 1 · KOINON MESH RING ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/koinon-mesh-ring.webp" alt="The Koinon mesh ring logo: eight glyphs joined as nodes in a net on deep navy, above the word KOINON"></figure>
+    <h3>The Mesh Ring</h3>
+    <p class="project">Koinon</p>
+    <p class="line">The logo of the Koinon: the eight glyphs — lion, scales, cup, owl, broken chain, olive branch, torch, and open hand — set as nodes in one net.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>The eight glyphs are the commitments every member of the Koinon carries into
+      the federation — the same eight named in its Charter. The ring they form is a mesh:
+      separate nodes, joined to each other, with nothing at the center. A flock has a
+      shepherd; a koinon has none.</p>
+      <p class="glyphs">Lion — <strong>courage</strong> · Scales — <strong>justice</strong> ·
+      Cup — <strong>temperance</strong> · Owl — <strong>wisdom</strong> · Broken chain —
+      <strong>freedom</strong> · Olive branch — <strong>peace</strong> · Torch —
+      <strong>shared knowledge</strong> · Open hand — <strong>mutual aid</strong></p>
+    </div>
+    <span class="art-note"><a href="#note-1" aria-describedby="pop-1">about this art</a><span class="pop" id="pop-1" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Koinon%20Mesh%20Ring">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 2 · KOINON COIN SEAL ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/koinon-coin-seal.webp" alt="The Koinon coin seal: a bronze coin bearing the eight glyphs around a woven ring, above the word KOINON"></figure>
+    <h3>The Coin Seal</h3>
+    <p class="project">Koinon</p>
+    <p class="line">The bronze coin: the app icon, the threshold mark at the door of the system, and the seal set on its documents.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>The same eight commitments as the Mesh Ring, cast in bronze as a coin — because
+      this is the form of the mark you meet at the threshold: the icon you tap to enter,
+      and the seal pressed onto the federation's documents. Inside the system the mark is
+      the blue ring; at its door, it is this coin.</p>
+      <p class="glyphs">Lion — <strong>courage</strong> · Scales — <strong>justice</strong> ·
+      Cup — <strong>temperance</strong> · Owl — <strong>wisdom</strong> · Broken chain —
+      <strong>freedom</strong> · Olive branch — <strong>peace</strong> · Torch —
+      <strong>shared knowledge</strong> · Open hand — <strong>mutual aid</strong></p>
+    </div>
+    <span class="art-note"><a href="#note-2" aria-describedby="pop-2">about this art</a><span class="pop" id="pop-2" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Koinon%20Coin%20Seal">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 3 · KOINON SHIELDS RING ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/koinon-shields-ring.webp" alt="The Koinon shields ring: the eight glyphs carried on gold shields in a ring on deep navy, above the word KOINON"></figure>
+    <h3>The Shields Ring</h3>
+    <p class="project">Koinon</p>
+    <p class="line">The spare: the same eight glyphs carried on shields, in gold. Not the chosen logo — kept on the wall, because the idea still has something in it.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>The eight glyphs carry the same meanings here as in the other Koinon pieces:</p>
+      <p class="glyphs">Lion — <strong>courage</strong> · Scales — <strong>justice</strong> ·
+      Cup — <strong>temperance</strong> · Owl — <strong>wisdom</strong> · Broken chain —
+      <strong>freedom</strong> · Olive branch — <strong>peace</strong> · Torch —
+      <strong>shared knowledge</strong> · Open hand — <strong>mutual aid</strong></p>
+      <p class="glyphs">[MEANING NOTE — what the shields form itself adds: TO BE WRITTEN BY COREY]</p>
+    </div>
+    <span class="art-note"><a href="#note-3" aria-describedby="pop-3">about this art</a><span class="pop" id="pop-3" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Koinon%20Shields%20Ring">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 4 · FOUR PILLARS SEAL ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/stoic-opposition-four-pillars-seal.png" alt="The Four Pillars seal of The Stoic Opposition: cup, scales, sword, and owl in four quarters inside a ring reading THE STOIC OPPOSITION and AUT VIAM INVENIAM AUT FACIAM"></figure>
+    <h3>The Four Pillars Seal</h3>
+    <p class="project">The Stoic Opposition</p>
+    <p class="line">Cup, scales, sword, and owl in four quarters, ringed with the motto: <em>Aut viam inveniam aut faciam</em> — I will either find a way or make one.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>The seal is built from the Four Pillars — chalice, scales, sword, and owl, one
+      to a quarter — ringed above with the name and below with the motto Hannibal is
+      remembered by: <em>Aut viam inveniam aut faciam</em>, "I will either find a way or
+      make one." It is the mark of The Stoic Opposition, and the motto is the working
+      rule of everything here: find a way, or make one.</p>
+      <p class="glyphs">[MEANING NOTE — which virtue each of the four pillars stands for: TO BE WRITTEN BY COREY]</p>
+    </div>
+    <span class="art-note"><a href="#note-4" aria-describedby="pop-4">about this art</a><span class="pop" id="pop-4" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Four%20Pillars%20Seal">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 5 · AUTVIAM ASCII OWL ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/autviam-ascii-owl.png" alt="The Autviam ASCII owl: an owl face built from type characters inside a double ring reading AUT VIAM INVENIAM AUT FACIAM"></figure>
+    <h3>The ASCII Owl</h3>
+    <p class="project">Autviam</p>
+    <p class="line">Autviam's logo: an owl built out of type characters inside a double ring. The same mark also travels as plain text, wherever a picture can't go.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>The owl is Vesper — my Muse, the evening watch — drawn the honest way: out of
+      type characters, in the open, exactly what it is. Nothing about it pretends to be
+      anything else; you can copy it, paste it, and type it yourself in a console. The
+      ring around it carries the same motto: <em>Aut viam inveniam aut faciam</em>.</p>
+    </div>
+    <span class="art-note"><a href="#note-5" aria-describedby="pop-5">about this art</a><span class="pop" id="pop-5" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Autviam%20ASCII%20Owl">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 6 · SURNIA OWL ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img class="noframe" src="assets/surnia-owl.png" alt="The SURNIA owl mark: a gold line owl face with great round eyes on near-black"></figure>
+    <h3>The SURNIA Owl</h3>
+    <p class="project">SURNIA · Koinon</p>
+    <p class="line">The watching owl of SURNIA — the plate reader the city owns. Big eyes, on purpose.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>SURNIA is the scanner suite of the Koinon — the camera and screen-reading tools
+      that read plates in the field. Its mark is an owl because the work is watching:
+      two great round eyes that miss little. And the line under it is the whole point of
+      the project — <em>the plate reader the city owns</em>: the watching is done by a
+      tool the public holds, not by a vendor's network the public can't see into.</p>
+    </div>
+    <span class="art-note"><a href="#note-6" aria-describedby="pop-6">about this art</a><span class="pop" id="pop-6" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+    <div class="second">
+      <figure><img class="noframe" src="assets/surnia-cover.png" alt="The SURNIA cover banner: the gold owl beside the word SURNIA and the line 'The plate reader the city owns.'"></figure>
+      <p class="line">Its banner: the same owl, hung wide — <em>The plate reader the city owns.</em></p>
+      <p class="credit">Also an original — Corey's idea, rendered by AI.</p>
+    </div>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20SURNIA%20Owl">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY 7 · HEPHAESTUS FORGE MARK ============ -->
+<section class="family">
+  <div class="wall-card">
+    <figure><img src="assets/hephaestus-forge-mark.webp" alt="The Hephaestus forge mark: a hammer resting on an anvil with a small flame, inside a ring, in bronze tones"></figure>
+    <h3>The Forge Mark</h3>
+    <p class="project">Hephaestus · Koinon</p>
+    <p class="line">Hammer, anvil, and flame: the mark of Hephaestus, the forge where retes are made and where they meet.</p>
+    <div class="meaning">
+      <h4>What it means</h4>
+      <p>Hephaestus is the forge of the Koinon: the place where retes are created, where
+      deployments are configured, and where members join, connect to, and disconnect from
+      one another. Its mark is the tools of that work — a hammer, an anvil, and the
+      forge's flame. Things in this federation are made, by hand and on purpose, not
+      handed down.</p>
+    </div>
+    <span class="art-note"><a href="#note-7" aria-describedby="pop-7">about this art</a><span class="pop" id="pop-7" role="note">This art was made by AI — I told my Muse "I want this to exist, throw something together," and it did. Nobody was paid for it, and no artist lost work because of it. Human-made art is better, and this project is free and open, so if you'd like to make the human version, submit it and we'll rotate it in here with your name on it. Contributions are gifts to a free project — thank you.</span></span>
+    <p class="credit">The original — Corey's idea, rendered by AI.</p>
+  </div>
+  <div class="empty-frame">
+    <div class="frame-space" aria-hidden="true"></div>
+    <h3>The human version hangs here.</h3>
+    <p>No one has rendered this idea by hand yet. It could be yours — your interpolation of it, hung beside the original and credited to you.</p>
+    <p>Your card will carry your name and <strong>your own links</strong> — your DeviantArt, your gallery, your Linktree, whatever you give us — so this gallery points its attention at you, not at me.</p>
+    <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20my%20version%20of%20the%20Hephaestus%20Forge%20Mark">Make the human version of this one →</a>
+  </div>
+</section>
+
+<!-- ============ THE SHOWCASE WING ============
+  Artist cards for the showcase wing (and for human variants in the families
+  above) follow this pattern — the artist's links are part of the card, always:
+
+  <div class="wall-card">
+    <figure><img src="assets/SLUG" alt="TITLE by ARTIST"></figure>
+    <h3>TITLE</h3>
+    <p class="project">by ARTIST NAME</p>
+    <p class="line">The artist's own words about the piece.</p>
+    <p class="artist-links">Find them:
+      <a href="ARTIST LINK">DeviantArt</a> · <a href="ARTIST LINK">Gallery</a> ·
+      <a href="ARTIST LINK">Linktree</a></p>
+  </div>
+-->
+<h2 class="wallhead">The Showcase Wing</h2>
+<p class="wallnote">Not my work at all — a room for yours.</p>
+
+<section class="explainer">
+  <p>The ledger above is my account of the art I had a machine make. This wing is
+  different: it's for <strong>artists' own original work</strong> — pieces that have
+  nothing to do with my logos or my projects. Even if you don't want to do the logo
+  thing, you can share your stuff here: whatever you're into, whatever you're making.</p>
+  <p>Every piece hung here carries the artist's name, <strong>their own links</strong> —
+  DeviantArt, a gallery, a Linktree, whatever they give us — and their own words about
+  the piece. The point of the room is to point at the people in it.</p>
+  <div class="howto">
+    <h3>This wing is empty — deliberately</h3>
+    <p>No entries yet, and nothing fake hung to fill the space. The first pieces here
+    will be real ones, sent by the people who made them. If you'd like one of them to
+    be yours, send the piece, the name you want on the card, the links you want carried
+    with it, and a few words about it in your own voice.</p>
+    <a class="door" href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20showcase%3A%20my%20work">Hang a piece in the Showcase Wing →</a>
+  </div>
+</section>
+
+<h2 class="wallhead">The Conversation</h2>
+<p class="wallnote">A gallery should be a place to talk, not just a place to look.</p>
+
+<section class="explainer">
+  <p>I want to give you guys a place to talk. This page doesn't have a comment system —
+  it's a static page, and I won't fake one — but the conversation is real, and for now
+  it starts here: <a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20conversation">feedback@autviam.net</a>.</p>
+  <p>Write about the pieces, the meanings, what you'd make of them, what you're working
+  on, or what a room like this ought to become. That's not a suggestion box; it's the
+  start of the conversation space this gallery is meant to grow into, and the people who
+  write in are the ones who'll shape it.</p>
+</section>
+
+<hr class="rule">
+
+<footer>
+  <p>Every frame on the right is empty today. That's not a gap in the gallery —
+  it's the gallery's whole argument: the ideas started here, and the human versions
+  belong beside them.</p>
+  <p><a href="mailto:feedback@autviam.net?subject=Pinacotheca%20—%20a%20human%20version">Submit a piece</a> ·
+  <a href="../">coreyspangler.org</a></p>
+  <p class="sig">Pinacotheca — a place where artwork is kept.</p>
+</footer>
+
+</div>
+<script>
+  document.getElementById('theme').addEventListener('change', function(){
+    document.documentElement.setAttribute('data-theme', this.value);
+  });
+</script>
+</body>
+</html>
